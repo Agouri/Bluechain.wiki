@@ -1,1 +1,12 @@
-Test
+To install `bytomd` and `bytomd` on your machine, use the official instructions on [BYTOM's Github, here](https://github.com/Bytom/bytom).
+
+Don't forget, the steps are:
+1. `git clone` the repository
+1. `make` `bytomd` and `bytomcli`
+1. `./bytomd init --chain_id testnet`, probably, if you're starting out on your BYTOM project
+1. launch a node by `./bytomd node` (with or without -mining)
+
+**That's it.** When you run a node, an API interface runs on `localhost:9888`, where you can:
+* create assets
+* submit smart contracts
+* create advanced transactions to manipulate smart contracts
