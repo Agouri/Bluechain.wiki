@@ -4,8 +4,7 @@ If you're writing BYTOM Equity Smart Contracts, chances are you're going to be i
 1. Set up an Advanced Transaction to issue your assets to your wallet. Go to Dashboard->Transactions->+New and select "Advanced". The transaction needs three (3) Actions, which you will add:
     1. An `Issue` Action, to set up how many assets you want to enter circulation.
     1. A `Control with address` Action, to lock the amount you just issued to your public address & account. To find the address you need to input here, go to Dashboard->Accounts->[Your alias]->View details and grab the value starting with "t..." under `Addresses`.
-
-**NOTE:** All Testnet addresses start with "t". Additionally, the amount you are trying to control needs to match the amount issued in the above `Issue` Action, otherwise you might end up with headless, locked assets.
+    **NOTE:** All Testnet addresses start with "t". Additionally, the amount you are trying to control needs to match the amount issued in the above `Issue` Action, otherwise you might end up with headless, locked assets.
     1. A `Spend by Account` Action, to pay the BTM cost (you'll see people referring to it as BTM_GAS cost or GAS cost, also) for the assets you just issued. The higher the amount of assets you issue, the higher the cost.
     
     _**Some notes on `Spend by Account`:**_
