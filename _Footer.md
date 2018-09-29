@@ -1,6 +1,6 @@
 Wiki written and maintained by D. Sfounis, for the BlueChain project
 
-bluechain.tech
+https://bluechain.tech
 
 sfounisdimitris@gmail.com
 
