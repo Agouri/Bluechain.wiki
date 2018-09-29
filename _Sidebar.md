@@ -1,5 +1,3 @@
-[Home](https://github.com/Agouri/BlueChain/wiki)
-***
-hello
-***
-[Declaring and Issuing your custom Assets](https://github.com/Agouri/BlueChain/wiki/Declaring-and-Issuing-your-own-custom-Asset)
+1. [Home](https://github.com/Agouri/BlueChain/wiki)
+1. [How to install BYTOM on your Debian machine](https://github.com/Agouri/BlueChain/wiki/Installing-BYTOMD-and-BYTOMCLI-on-your-machine)
+1. [Declaring and Issuing your custom Assets](https://github.com/Agouri/BlueChain/wiki/Declaring-and-Issuing-your-own-custom-Asset)
