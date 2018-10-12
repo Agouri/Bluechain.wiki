@@ -3,8 +3,23 @@ So you've written your first **Equity Smart Contract**, and now it's time to **c
 This will be done using the BYTOM API (the only supported way of compiling & deploying contracts, as of October 2018) that runs and is listening on your `localhost`'s 9888 port. We compile the contract by using the API's `compile` command ([check out the API Reference](https://github.com/Bytom/bytom/wiki/API-Reference#compile)), and sending along a JSON object with our Smart Contract's source code and some information of its parameters
 (**NOTE:** _BYTOM's wiki refers to parameters as args/arguments, but I prefer the term parameters_)
 ***
-First of all, to interact with the BYTOM API, you need to be running a bytom node. Go to your git-cloned directory of BYTOM in your terminal, and start the bytom node:
-```sh
-dimitris@dimitris-ThinkPad-T580:~$ cd /home/dimitris/go/src/github.com/bytom/cmd/bytomd/
+1. First of all, to interact with the BYTOM API, you need to be running a bytom node. Go to your git-cloned directory of BYTOM in your terminal, and start the bytom node:
+```bash
+dimitris@dimitris-ThinkPad-T580:~$ cd $GOPATH/src/github.com/bytom/cmd/bytomd/
 dimitris@dimitris-ThinkPad-T580:~/go/src/github.com/bytom/cmd/bytomd$ ./bytomd node
 ```
+
+2. Let that terminal session run the `bytomd` node, and start up another terminal. To communicate with the BYTOM API running on `http://localhost:9888`, we will be sending HTML POST requests to it. We will need the `curl` package for that, so install it if you don't have it already:
+```bash
+dimitris@dimitris-ThinkPad-T580:~$ sudo apt-get install curl
+```
+
+3. We are now ready to start! To check if everything is working properly, send a simple request to the API to get all the public keys in your wallet:
+```bash
+dimitris@dimitris-ThinkPad-T580:~$ curl -X POST http://localhost:9888/list-keys
+{"status":"success","data":[{"alias":"sfounis_key_alias","xpub":"dc60eb1721fc57deed62f2b28af53e9fb43a7af4337612cddf458ecb2816ad167051ed7742c2533cd6a6ec7d550100c0414e4caed25ff3898114a7bb8f45b23b","file":"/home/dimitris/.bytom/keystore/UTC--2018-09-28T07-54-49.461007260Z--4b4876de-3286-4344-aa6d-011a91aeade6"},{"alias":"vagenas_key_alias","xpub":"a1b857bbe9ae757ab5b752422df12a814ddaa370efb0b2e7a8985ed5e1050242830659ea0a466d548635f74c144588847892a7b1abe74b930753b259212e4ef8","file":"/home/dimitris/.bytom/keystore/UTC--2018-09-29T15-10-10.585210938Z--130d0073-af98-4138-af11-1abf60e1bcc6"}]}
+```
+The second line is the API's reply, a JSON object with fields relevant to the command we passed. As you can see, the reply is a list of two (2) objects because my wallet holds two Public keys (XPUBs), one for me (D.Sfounis) and one for my partner, (G.Vagenas).
+You can also see that replies are rather long, and it becomes kinda difficult for me to write a single long-line command in bash to communicate with the API. **Therefore, to compile our contract, we will be writing a simple bash script and storing the curl fields as variables, for readability and ease of use** :dango: 
+
+4. TODO
