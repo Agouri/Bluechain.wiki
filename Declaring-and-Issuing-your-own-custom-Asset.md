@@ -9,7 +9,7 @@ If you're writing BYTOM Equity Smart Contracts, chances are you're going to be i
     
     _**Some notes on `Spend by Account`:**_
 
-    **Firstly**, you'll need BTM to use as GAS. There's a faucet site that gives you free Testnet BTM, as much as you need, [located here](http://btmdemo.ppkpub.org/joy/faucet.php).
+    **Firstly**, you'll need BTM to use as GAS. There's a faucet site that gives you free Testnet BTM, as much as you need, [:potable_water: located here :potable_water:](http://btmdemo.ppkpub.org/joy/faucet.php).
 
     **Secondly**, the `bytomd` environment cannot, as of now, calculate the BTM_GAS cost of issuing your number of assets before submitting the transaction, therefore you need to pre-emptively _guess_ and send more BTM than needed.
     So far I've tried (feel free to experiment yourself):
