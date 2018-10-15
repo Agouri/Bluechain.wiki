@@ -57,8 +57,10 @@ Our payload is ready. Send it with a curl request, like so:
 ```bash
 dimitris@dimitris-ThinkPad-T580:~$ curl -X POST http://localhost:9888/compile -d @/path/to/compile_contract_payload.json 
 {"status":"success","data":{"name":"LockWithPublicKeyAndHeight","source":"contract LockWithPublicKeyAndHeight(issuer: PublicKey, height: Integer) locks someAsset { clause unlockAssets(sig: Signature) { verify checkTxSig(issuer, sig) verify above(height) unlock someAsset }}","program":"0278e620d14c492bd6859f727eb64568e0980317f8c57092ef1b23297bb03c764039b7f574087b7cae7cac69cd9f00c0","params":[{"name":"issuer","type":"PublicKey"},{"name":"height","type":"Integer"}],"value":"someAsset","clause_info":[{"name":"unlockAssets","params":[{"name":"sig","type":"Signature"}],"blockheight":["height"],"values":[{"name":"someAsset"}]}],"opcodes":"0x78e6 0xd14c492bd6859f727eb64568e0980317f8c57092ef1b23297bb03c764039b7f5 DEPTH 0x7b7cae7cac69cd9f FALSE CHECKPREDICATE","error":""}}
-Write down and save the `program` field from the API's reply, this is the unique identifier that will help us run the compiled contract later.
 ```
+Write down and save the `program` field from the API's reply (in this case, `"program":"0278e6...9f00c0"`, this is the unique identifier that will help us run the compiled contract later.
+
+
 **NOTE: If your contract's compilation fails due to bad code/syntax,** you will receive the reply:
 ```bash
 curl: (52) Empty reply from server
