@@ -20,6 +20,24 @@ dimitris@dimitris-ThinkPad-T580:~$ curl -X POST http://localhost:9888/list-keys
 {"status":"success","data":[{"alias":"sfounis_key_alias","xpub":"dc60eb1721fc57deed62f2b28af53e9fb43a7af4337612cddf458ecb2816ad167051ed7742c2533cd6a6ec7d550100c0414e4caed25ff3898114a7bb8f45b23b","file":"/home/dimitris/.bytom/keystore/UTC--2018-09-28T07-54-49.461007260Z--4b4876de-3286-4344-aa6d-011a91aeade6"},{"alias":"vagenas_key_alias","xpub":"a1b857bbe9ae757ab5b752422df12a814ddaa370efb0b2e7a8985ed5e1050242830659ea0a466d548635f74c144588847892a7b1abe74b930753b259212e4ef8","file":"/home/dimitris/.bytom/keystore/UTC--2018-09-29T15-10-10.585210938Z--130d0073-af98-4138-af11-1abf60e1bcc6"}]}
 ```
 The second line is the API's reply, a JSON object with fields relevant to the command we passed. As you can see, the reply is a list of two (2) objects because my wallet holds two Public keys (XPUBs), one for me (D.Sfounis) and one for my partner, (G.Vagenas).
-You can also see that replies are rather long, and it becomes kinda difficult for me to write a single long-line command in bash to communicate with the API. **Therefore, to compile our contract, we will be writing a simple bash script and storing the curl fields as variables, for readability and ease of use** :dango: 
 
-4. TODO
+***
+
+You can also see that API requests and replies are rather long, and it becomes kinda difficult for me to write a single long-line command in bash, to communicate with the API. **Therefore, to compile our contract, we will be writing and preparing a JSON Payload file separately, which we will send with curl instead of writing it in-line and ruining our eyes** :dango: 
+
+4. Let's prepare our Smart Contract for deployment. For the purposes of this guide, we will use an example contract, `LockWithPublicKey` but with the modification of only unlocking the asset if we're above a certain block height (so that we have more parameters to play with):
+```
+contract LockWithPublicKey(publicKey: PublicKey, height: Integer) locks value {
+  clause spend(sig: Signature) {
+    verify checkTxSig(publicKey, sig)
+    verify above(height)
+    unlock value
+  }
+}
+```
+
+We know, from the API's reference, that the JSON object expected in `compile` is of the following structure, so go ahead and open the text editor of your choice (`gedit`, `vim`, god-forbid `emacs`) and create the following file, which you will be saving as `compile_contract_payload.json`:
+```json
+
+
+```
