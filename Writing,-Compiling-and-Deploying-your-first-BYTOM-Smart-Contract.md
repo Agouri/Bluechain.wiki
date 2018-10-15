@@ -27,17 +27,39 @@ You can also see that API requests and replies are rather long, and it becomes k
 
 4. Let's prepare our Smart Contract for deployment. For the purposes of this guide, we will use an example contract, `LockWithPublicKey` but with the modification of only unlocking the asset if we're above a certain block height (so that we have more parameters to play with):
 ```
-contract LockWithPublicKey(publicKey: PublicKey, height: Integer) locks value {
-  clause spend(sig: Signature) {
+contract LockWithPublicKeyAndHeight(issuer: PublicKey, height: Integer) locks someAsset {
+  clause unlockAssets(sig: Signature) {
     verify checkTxSig(publicKey, sig)
     verify above(height)
-    unlock value
+    unlock someAsset
   }
 }
 ```
 
 We know, from the API's reference, that the JSON object expected in `compile` is of the following structure, so go ahead and open the text editor of your choice (`gedit`, `vim`, god-forbid `emacs`) and create the following file, which you will be saving as `compile_contract_payload.json`:
+
+<span style="color:red">**Change your PubKey to your own, or else the contract will refuse your requests to unlockAssets(), as it will fail on the verify operation!**</span> To get your PubKey, use the `list-pubkeys` API command above, and use the one with `derivation path: ["010100000000000000","0100000000000000"]` (first one after `root_xpub`. This is the one used in the BYTOM Wiki tutorials, this is what always works for me, I don't see any reason to use any others).
 ```json
+{
+     "contract": "contract LockWithPublicKeyAndHeight(issuer: PublicKey, height: Integer) locks someAsset { clause unlockAssets(sig: Signature) { verify checkTxSig(issuer, sig) verify above(height) unlock someAsset }}",
+    "args": [
+        {
+            "string": "YOUR_PUBKEY_HERE"
+        },
+        {
+            "integer": 59000
+        }
+    ]
+}
+```
 
-
+Our payload is ready. Send it with a curl request, like so:
+```bash
+dimitris@dimitris-ThinkPad-T580:~$ curl -X POST http://localhost:9888/compile -d @/path/to/compile_contract_payload.json 
+{"status":"success","data":{"name":"LockWithPublicKeyAndHeight","source":"contract LockWithPublicKeyAndHeight(issuer: PublicKey, height: Integer) locks someAsset { clause unlockAssets(sig: Signature) { verify checkTxSig(issuer, sig) verify above(height) unlock someAsset }}","program":"0278e620d14c492bd6859f727eb64568e0980317f8c57092ef1b23297bb03c764039b7f574087b7cae7cac69cd9f00c0","params":[{"name":"issuer","type":"PublicKey"},{"name":"height","type":"Integer"}],"value":"someAsset","clause_info":[{"name":"unlockAssets","params":[{"name":"sig","type":"Signature"}],"blockheight":["height"],"values":[{"name":"someAsset"}]}],"opcodes":"0x78e6 0xd14c492bd6859f727eb64568e0980317f8c57092ef1b23297bb03c764039b7f5 DEPTH 0x7b7cae7cac69cd9f FALSE CHECKPREDICATE","error":""}}
+Write down and save the `program` field from the API's reply, this is the unique identifier that will help us run the compiled contract later.
+```
+**NOTE: If your contract's compilation fails due to bad code/syntax,** you will receive the reply:
+```bash
+curl: (52) Empty reply from server
 ```
