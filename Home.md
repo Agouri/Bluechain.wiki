@@ -7,3 +7,5 @@ Here you can find tutorials and guides on basic BYTOM Developing that I wrote as
 2. [Declaring and Issuing your custom Assets, to be used in your Smart Contracts](https://github.com/Agouri/BlueChain/wiki/Declaring-and-Issuing-your-own-custom-Asset)
 
 3. [Writing, Compiling and Deploying your first BYTOM Smart Contract](https://github.com/Agouri/BlueChain/wiki/Writing,-Compiling-and-Deploying-your-first-BYTOM-Smart-Contract)
+
+4. [Using your compiled Smart Contract to lock (handle) an Asset](https://github.com/Agouri/BlueChain/wiki/Using-your-compiled-Smart-Contract-to-lock-(handle)-an-Asset)
