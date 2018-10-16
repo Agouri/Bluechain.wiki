@@ -5,7 +5,56 @@ To lock an `Amount of AssetID` with our smart contract, we have to perform three
     1. A `spend_account` (spend from account) action to pay the GAS cost, in BTM
     1. A `spend_account` (spend from account) action to spend the Asset we intend to Lock with the contract
     1. A `control` action that specifies the recipient `Program` for our Assets (the Smart Contract)
-1. Sign the transaction
-1. Broadcast the transaction, to be processed by the BYTOM Network
+2. Sign the transaction
+3. Broadcast the transaction, to be processed by the BYTOM Network
 
 Let's take it step by step:
+
+1. Open up your text-editor of choice and create a JSON payload, to be sent along with `build-transaction`:
+
+You'll need to replace `YOUR_ACCOUNT_ID_HERE` with your own. Make sure you have an Account that has some BTM for GAS costs, and holds the custom Asset you want to lock, and get the ID from the Bytom Dashboard -> Accounts.
+
+Also, replace your `CUSTOM_ASSET_HASH_HERE` with the relevant Hash of your custom Asset (Bytom Dashboard -> Assets - > Asset ID)
+
+Finally, replace `YOUR_PROGRAM_ID_HERE` with the Program address you received as a reply during the `compile` operation when you compiled your Smart Contract, in the previous part of this Guide ([Check it out here](https://github.com/Agouri/BlueChain/wiki/Writing,-Compiling-and-Deploying-your-first-BYTOM-Smart-Contract))
+
+**SOME IMPORTANT NOTES:** 
+* `20000000` BTM is actually `0.2` BTM, as decimals are represented with Integers in Smart Contracts, up to the 8th decimal. So to get the amount you want to use in your contract, multiply by `10^8`
+* `"ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"` is the asset ID of BTM. The first action in our transaction is, therefore, paying `0.2 BTM` for GAS costs.
+* The amount of your custom Asset in your 2nd and 3rd action (`spend_account` and `control) must be the same. In this case, they're both `500000000`, or `500000000 / 10^8 == 5 myAsset`.
+* `time_range` refers to how many blocks you want the transaction to remain valid for, until it gets permanently denied and remains unconfirmed. The Wiki provides an arbitrarily large number for this, representing permanent validity.
+
+When you've got all the above data, fill in the following JSON and save it as `build_tx_payload.json`
+```json
+{
+  "base_transaction": null,
+  "actions": [
+    {
+      "account_id": "YOUR_ACCOUNT_ID_HERE",
+      "amount": 20000000,
+      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "type": "spend_account"
+    },
+    {
+      "account_id": "YOUR_ACCOUNT_ID_HERE",
+      "amount": 500000000,
+      "asset_id": "YOUR_CUSTOM_ASSET_HASH_HERE",
+      "type": "spend_account"
+    },
+    {
+      "amount": 500000000,
+      "asset_id": "YOUR_CUSTOM_ASSET_HASH_HERE",
+      "control_program": "YOUR_CONTRACT_PROGRAM_ID_HERE",
+      "type": "control_program"
+    }
+  ],
+  "ttl": 0,
+  "time_range": 1521625823
+}
+```
+Now you can send it to the API, like so, and check out the API's reply:
+```bash
+dimitris@dimitris-ThinkPad-T580:~$ curl -X POST http://localhost:9888/build-transaction -d @/path/to/build_tx_payload.json 
+{"status":"success","data":{"raw_transaction":"0701dfd5c8d50502015f015da1f4a728e11414222deb4925eb681ab1e459562d7ea8c08dbfed758fd5154659ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc0a796170101160014bf2583b11533c4a12c28a0edb46a5258536cb61301000160015ea1f4a728e11414222deb4925eb681ab1e459562d7ea8c08dbfed758fd5154659c6538ede04deda1074c790446d67799d7569f82d11f3ae2eabc3fed14cf243d780cab5ee010001160014417c02c7294fe98cff7f227e6a6e0e45e3146ca4010002013cffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc0cdd10d01160014de016dc346d8b2cdd3e9fd1d8354be534356629700014fc6538ede04deda1074c790446d67799d7569f82d11f3ae2eabc3fed14cf243d780cab5ee01012820d14c492bd6859f727eb64568e0980317f8c57092ef1b23297bb03c764039b7f57403ae7cac00c000","signing_instructions":[{"position":0,"witness_components":[{"type":"raw_tx_signature","quorum":1,"keys":[{"xpub":"dc60eb1721fc57deed62f2b28af53e9fb43a7af4337612cddf458ecb2816ad167051ed7742c2533cd6a6ec7d550100c0414e4caed25ff3898114a7bb8f45b23b","derivation_path":["010100000000000000","2900000000000000"]}],"signatures":null},{"type":"data","value":"2e2c4b1a83387f2788160ea7c60ca4121c2588358c6d8e3792540feab4e32dc9"}]},{"position":1,"witness_components":[{"type":"raw_tx_signature","quorum":1,"keys":[{"xpub":"dc60eb1721fc57deed62f2b28af53e9fb43a7af4337612cddf458ecb2816ad167051ed7742c2533cd6a6ec7d550100c0414e4caed25ff3898114a7bb8f45b23b","derivation_path":["010100000000000000","0100000000000000"]}],"signatures":null},{"type":"data","value":"d14c492bd6859f727eb64568e0980317f8c57092ef1b23297bb03c764039b7f5"}]}],"allow_additional_actions":false}}
+```
+The important return field here is `raw_transaction`. Save that huge Hash it returns, because now we need to **Sign** the transaction.
