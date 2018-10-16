@@ -57,4 +57,66 @@ Now you can send it to the API, like so, and check out the API's reply:
 dimitris@dimitris-ThinkPad-T580:~$ curl -X POST http://localhost:9888/build-transaction -d @/path/to/build_tx_payload.json 
 {"status":"success","data":{"raw_transaction":"0701dfd5c8d50502015f015da1f4a728e11414222deb4925eb681ab1e459562d7ea8c08dbfed758fd5154659ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc0a796170101160014bf2583b11533c4a12c28a0edb46a5258536cb61301000160015ea1f4a728e11414222deb4925eb681ab1e459562d7ea8c08dbfed758fd5154659c6538ede04deda1074c790446d67799d7569f82d11f3ae2eabc3fed14cf243d780cab5ee010001160014417c02c7294fe98cff7f227e6a6e0e45e3146ca4010002013cffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc0cdd10d01160014de016dc346d8b2cdd3e9fd1d8354be534356629700014fc6538ede04deda1074c790446d67799d7569f82d11f3ae2eabc3fed14cf243d780cab5ee01012820d14c492bd6859f727eb64568e0980317f8c57092ef1b23297bb03c764039b7f57403ae7cac00c000","signing_instructions":[{"position":0,"witness_components":[{"type":"raw_tx_signature","quorum":1,"keys":[{"xpub":"dc60eb1721fc57deed62f2b28af53e9fb43a7af4337612cddf458ecb2816ad167051ed7742c2533cd6a6ec7d550100c0414e4caed25ff3898114a7bb8f45b23b","derivation_path":["010100000000000000","2900000000000000"]}],"signatures":null},{"type":"data","value":"2e2c4b1a83387f2788160ea7c60ca4121c2588358c6d8e3792540feab4e32dc9"}]},{"position":1,"witness_components":[{"type":"raw_tx_signature","quorum":1,"keys":[{"xpub":"dc60eb1721fc57deed62f2b28af53e9fb43a7af4337612cddf458ecb2816ad167051ed7742c2533cd6a6ec7d550100c0414e4caed25ff3898114a7bb8f45b23b","derivation_path":["010100000000000000","0100000000000000"]}],"signatures":null},{"type":"data","value":"d14c492bd6859f727eb64568e0980317f8c57092ef1b23297bb03c764039b7f5"}]}],"allow_additional_actions":false}}
 ```
-The important return field here is `raw_transaction`. Save that huge Hash it returns, because now we need to **Sign** the transaction.
+The important return field here is `raw_transaction`. Save that huge Hash it returns, because now we need to **Sign** the transaction. We also need to get some stuff from the `signing_instructions` field, so what I recommend before building our `sign_tx_payload.json` is to format/indent the API's JSON reply so it's more easily readable. I use an online formatter, [located here](https://jsonformatter.curiousconcept.com/) - Go ahead and paste the entire reply there, and let's write `sign_tx_payload.json`:
+```json
+{
+   "password":"YOUR_PASS_HERE",
+   "transaction":{
+      "allow_additional_actions":false,
+      "local":true,
+      "raw_transaction":"YOUR_HUGE_RAW_TX_HERE",
+      "signing_instructions":[
+         {
+            "position":0,
+            "witness_components":[
+               {
+                  "keys":[
+                     {
+                        "derivation_path":[
+                           "POS_0_DERIVATION_PATHS0",
+                           "POS_0_DERIVATION_PATHS1"
+                        ],
+                        "xpub":"YOUR_XPUB_HERE"
+                     }
+                  ],
+                  "quorum":1,
+                  "signatures":null,
+                  "type":"raw_tx_signature"
+               },
+               {
+                  "type":"data",
+                  "value":"POS_0_VALUE_FROM_SIGNING_INSTRUCTIONS"
+               }
+            ]
+         },
+         {
+            "position":1,
+            "witness_components":[
+               {
+                  "keys":[
+                     {
+                        "derivation_path":[
+                           "POS_1_DERIVATION_PATHS0",
+                           "POS_1_DERIVATION_PATHS1"
+                        ],
+                        "xpub":"YOUR_XPUB_HERE"
+                     }
+                  ],
+                  "quorum":1,
+                  "signatures":null,
+                  "type":"raw_tx_signature"
+               },
+               {
+                  "type":"data",
+                  "value":"POS_1_VALUE_FROM_SIGNING_INSTRUCTIONS"
+               }
+            ]
+         }
+      ]
+   }
+}
+```
+Start replacing the fields here with the ones in your online formatter. Fill in `YOUR_PASSWORD`, `YOUR_XPUB` and **take special care** to fill in `DERIVATION_PATHS` and `value`s from your signing instructions to this `sign` payload in the same order and relevant fields as they appear. For example, `position 0 value`,`position 0 derivation paths` and `position 0 xpub` should be the same in `signing_instructions` as in `sign_tx_payload.json`, so be careful when you're pasting from the one with the other. **Don't get confused because fields in signing_instructions are in different order than in sign_tx_payload.json, make sure everything is correct.**
+
+When your `sign_tx_payload.json` is filled-out and ready, send it to the API:
+
