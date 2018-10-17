@@ -9,3 +9,5 @@ Here you can find tutorials and guides on basic BYTOM Developing that I wrote as
 3. [Writing, Compiling and Deploying your first BYTOM Smart Contract](https://github.com/Agouri/BlueChain/wiki/Writing,-Compiling-and-Deploying-your-first-BYTOM-Smart-Contract)
 
 4. [Using your compiled Smart Contract to lock (handle) an Asset](https://github.com/Agouri/BlueChain/wiki/Using-your-compiled-Smart-Contract-to-lock-(handle)-an-Asset)
+
+5. [Unlocking an Asset (by running a Clause) locked in your Smart Contract](https://github.com/Agouri/BlueChain/wiki/Unlocking-an-Asset-(by-running-a-clause)-locked-by-your-Smart-Contract)
