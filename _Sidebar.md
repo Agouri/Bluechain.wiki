@@ -3,3 +3,4 @@
 1. [Declaring and Issuing your custom Assets](https://github.com/Agouri/BlueChain/wiki/Declaring-and-Issuing-your-own-custom-Asset)
 1. [Writing, Compiling and Deploying your first BYTOM Smart Contract](https://github.com/Agouri/BlueChain/wiki/Writing,-Compiling-and-Deploying-your-first-BYTOM-Smart-Contract)
 1. [Using your compiled Smart Contract to lock (handle) an Asset](https://github.com/Agouri/BlueChain/wiki/Using-your-compiled-Smart-Contract-to-lock-(handle)-an-Asset)
+1. [Unlocking an Asset (by running a Clause) locked in your Smart Contract](https://github.com/Agouri/BlueChain/wiki/Unlocking-an-Asset-(by-running-a-clause)-locked-by-your-Smart-Contract)
