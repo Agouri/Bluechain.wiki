@@ -38,7 +38,7 @@ contract LockWithPublicKeyAndHeight(issuer: PublicKey, height: Integer) locks so
 
 We know, from the API's reference, that the JSON object expected in `compile` is of the following structure, so go ahead and open the text editor of your choice (`gedit`, `vim`, god-forbid `emacs`) and create the following file, which you will be saving as `compile_contract_payload.json`:
 
-<span style="color:red">**Change your PubKey to your own, or else the contract will refuse your requests to unlockAssets(), as it will fail on the verify operation!**</span> To get your PubKey, use the `list-pubkeys` API command above, and use the one with `derivation path: ["010100000000000000","0100000000000000"]` (first one after `root_xpub`. This is the one used in the BYTOM Wiki tutorials, this is what always works for me, I don't see any reason to use any others).
+<span style="color:red">**Change `YOUR_PUBKEY_HERE` to your own, or else the contract will refuse your requests to unlockAssets(), as it will fail on the verify operation!**</span> To get your PubKey, use the `list-pubkeys` API command above, and use the one with `derivation path: ["010100000000000000","0100000000000000"]` (first one after `root_xpub`. This is the one used in the BYTOM Wiki tutorials, this is what always works for me, I don't see any reason to use any others).
 ```json
 {
      "contract": "contract LockWithPublicKeyAndHeight(issuer: PublicKey, height: Integer) locks someAsset { clause unlockAssets(sig: Signature) { verify checkTxSig(issuer, sig) verify above(height) unlock someAsset }}",
