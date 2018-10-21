@@ -1,4 +1,4 @@
-Welcome to the BlueChain wiki and my **Starting Developer's Guide**!
+Welcome to the BlueChain wiki and our **Starting Developer's Guide**!
 
 Here you can find tutorials and guides on basic BYTOM Developing that I wrote as I was learning to code things on the BYTOM chain. The [official BYTOM wiki](https://github.com/Bytom/bytom/wiki) as of now (October 2018) is sparse and has some mistakes, so I thought that a collection of basic info would be helpful to other starting devs.
 
