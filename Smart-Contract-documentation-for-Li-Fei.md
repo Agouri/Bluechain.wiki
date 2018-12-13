@@ -11,8 +11,9 @@ Contents:
 1. [Source code](#source-code)
    1. [FixedLimitCollect](#fixedlimitcollect)
    1. [FixedLimitProfit](#fixedlimitprofit)
-2. Clauses and parameters
-3. Workflow
+1. Compiling the contracts
+1. Clauses and parameters
+1. Workflow
 
 ## Source code
 
