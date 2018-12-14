@@ -109,9 +109,11 @@ _Note the difference in length._ Longer binary codes directly represents longer 
 
 ### Clauses and parameters
 
-**FixedLimitCollect - initialization parameters**
+***
 
-locks: `billAmount` of `billAsset`: The amount and type of the Asset exchanged as a certificate for the time deposit of assets - The asset that you return back to the bank/institution which instanstiated the contract to prove your participation, and claim your locked assets and profits.
+**FixedLimitCollect - initial parameters**
+
+**locks:** `billAmount` of `billAsset`: The amount and type of the Asset exchanged as a certificate for the time deposit of assets - The asset that you return back to the bank/institution which instantiated the contract to prove your participation, and claim your locked assets and profits.
 
 | Parameter | Description |
 | ------ | ------ |
@@ -120,14 +122,32 @@ locks: `billAmount` of `billAsset`: The amount and type of the Asset exchanged a
 | totalAmountCapital of type: **Amount** | The total capital of reward assets, to be distributed as `gain` after the time deposit expiration. **NOTE:** Although `billAsset`s are exchanged at a 1-to-1 ratio for collection assets (to be locked with the contract), the reward asset capital can (and should, if the contract wants to reward users!) be larger than `billAmount`, and rewards/gains are calculated as a percentage of certificate `billAsset`s given by the users (savers). |
 | dueBlockHeight of type: **Integer** | The block height (time) **up until which** collection of saving assets are allowed to be deposited in the locking contract by savers. The relation to the other two block height parameters (`expireBlockHeight`,`additionalBlockHeight`) is as follows: ![timeline](https://i.imgur.com/GyAfZAi.png)  |
 | expireBlockHeight of type: **Integer** | As described above, the block height after which users/savers can get their locked assets back, and claim their reward. |
-| Medium | [plugins/medium/README.md][PlMe] |
-| Google Analytics | [plugins/googleanalytics/README.md][PlGa] |
+| banker of type: **Program** | The reference of the bank/institution issuing the contract. |
+| bankerKey of type: **PublicKey** | The banker's public key, to be checked against the entity signing a contract invocation (See the `cancel()` clause). |
 
-assetDeposited: Asset,
-                           totalAmountBill: Amount,
-                           totalAmountCapital: Amount,
-                           dueBlockHeight: Integer,
-                           expireBlockHeight: Integer,
-                           additionalBlockHeight: Integer,
-                           banker: Program,
-bankerKey: PublicKey) locks billAmount of billAsset {
+**FixedLimitCollect.collect**
+
+| Parameter | Description |
+| ------ | ------ |
+| amountDeposited of type: **Amount** | The amount of Asset deposited by the user/saver to the contract. |
+| saver of type: **Program** | The program reference of the saver of assets, to receive the billAsset certificates.  |
+
+**FixedLimitCollect.cancel**
+
+| Parameter | Description |
+| ------ | ------ |
+| bankerSig of type: **Signature** | The signature of the cancel clause invocation, to be checked against `bankerKey` in the initial parameters and verify that the invoker is indeed the initial deployer of the contract |
+
+**FixedLimitProfit - initial parameters**
+
+**locks:** `capitalAmount` of `capitalAsset`: The amount and type of the Asset initially 
+
+| Parameter | Description |
+| ------ | ------ |
+| assetDeposited of type: **Asset** | The asset deposited and secured in the Smart Contract, to be locked and secured |
+| totalAmountBill of type: **Amount** | The total amount of `billAsset` issued by the bank/institution as a certificate. Should be the same as `billAmount`, and is here to be used for `gain` calculations inside the contract  |
+| totalAmountCapital of type: **Amount** | The total capital of reward assets, to be distributed as `gain` after the time deposit expiration. **NOTE:** Although `billAsset`s are exchanged at a 1-to-1 ratio for collection assets (to be locked with the contract), the reward asset capital can (and should, if the contract wants to reward users!) be larger than `billAmount`, and rewards/gains are calculated as a percentage of certificate `billAsset`s given by the users (savers). |
+| dueBlockHeight of type: **Integer** | The block height (time) **up until which** collection of saving assets are allowed to be deposited in the locking contract by savers. The relation to the other two block height parameters (`expireBlockHeight`,`additionalBlockHeight`) is as follows: ![timeline](https://i.imgur.com/GyAfZAi.png)  |
+| expireBlockHeight of type: **Integer** | As described above, the block height after which users/savers can get their locked assets back, and claim their reward. |
+| banker of type: **Program** | The reference of the bank/institution issuing the contract. |
+| bankerKey of type: **PublicKey** | The banker's public key, to be checked against the entity signing a contract invocation (See the `cancel()` clause). |
