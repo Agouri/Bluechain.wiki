@@ -13,7 +13,7 @@ Contents:
    1. [FixedLimitProfit](#fixedlimitprofit)
 1. [Compiling the contracts](#compiling-the-contracts)
 1. [Clauses and parameters](#clauses-and-parameters)
-1. Workflow
+1. [Example workflow](#example-workflow)
 
 ## Source code
 
@@ -118,7 +118,7 @@ _Note the difference in length._ Longer binary codes directly represents longer 
 | Parameter | Description |
 | ------ | ------ |
 | assetDeposited of type: **Asset** | The asset deposited and secured in the Smart Contract, to be locked and secured |
-| totalAmountBill of type: **Amount** | The total amount of `billAsset` issued by the bank/institution as a certificate. Should be the same as `billAmount`, and is here to be used for `gain` calculations inside the contract  |
+| totalAmountBill of type: **Amount** | The total amount of `billAsset` issued by the bank/institution as a certificate. Should be the same as `billAmount` initially, and become larger than `billAmount` as more and more `FixedLimitCollect` contracts are created, and is here to be used for `gain` calculations inside the contract.  |
 | totalAmountCapital of type: **Amount** | The total capital of reward assets, to be distributed as `gain` after the time deposit expiration. **NOTE:** Although `billAsset`s are exchanged at a 1-to-1 ratio for collection assets (to be locked with the contract), the reward asset capital can (and should, if the contract wants to reward users!) be larger than `billAmount`, and rewards/gains are calculated as a percentage of certificate `billAsset`s given by the users (savers). |
 | dueBlockHeight of type: **Integer** | The block height (time) **up until which** collection of saving assets are allowed to be deposited in the locking contract by savers. The relation to the other two block height parameters (`expireBlockHeight`,`additionalBlockHeight`) is as follows: ![timeline](https://i.imgur.com/GyAfZAi.png)  |
 | expireBlockHeight of type: **Integer** | As described above, the block height after which users/savers can get their locked assets back, and claim their reward. |
@@ -126,6 +126,8 @@ _Note the difference in length._ Longer binary codes directly represents longer 
 | bankerKey of type: **PublicKey** | The banker's public key, to be checked against the entity signing a contract invocation (See the `cancel()` clause). |
 
 **FixedLimitCollect.collect**
+
+**Description:** Up until `dueBlockHeight`, users can send their Assets in the contract through this clause, until the limit is reached. The more you send, the bigger percentage of the final reward a saver can claim for himself.
 
 | Parameter | Description |
 | ------ | ------ |
@@ -136,18 +138,53 @@ _Note the difference in length._ Longer binary codes directly represents longer 
 
 | Parameter | Description |
 | ------ | ------ |
-| bankerSig of type: **Signature** | The signature of the cancel clause invocation, to be checked against `bankerKey` in the initial parameters and verify that the invoker is indeed the initial deployer of the contract |
+| bankerSig of type: **Signature** | The signature of the cancel clause invocation, to be checked against `bankerKey` in the initial parameters and verify that the invoker is indeed the initial deployer of the contract. |
 
 **FixedLimitProfit - initial parameters**
 
-**locks:** `capitalAmount` of `capitalAsset`: The amount and type of the Asset initially 
+**locks:** `capitalAmount` of `capitalAsset`: The amount and type of the Asset intended for rewarding savers for having participated in the time deposit contract - `FixedLimitCollect`. Funds and rewards are available to be transferred out after a certain block height.
 
 | Parameter | Description |
 | ------ | ------ |
-| assetDeposited of type: **Asset** | The asset deposited and secured in the Smart Contract, to be locked and secured |
-| totalAmountBill of type: **Amount** | The total amount of `billAsset` issued by the bank/institution as a certificate. Should be the same as `billAmount`, and is here to be used for `gain` calculations inside the contract  |
-| totalAmountCapital of type: **Amount** | The total capital of reward assets, to be distributed as `gain` after the time deposit expiration. **NOTE:** Although `billAsset`s are exchanged at a 1-to-1 ratio for collection assets (to be locked with the contract), the reward asset capital can (and should, if the contract wants to reward users!) be larger than `billAmount`, and rewards/gains are calculated as a percentage of certificate `billAsset`s given by the users (savers). |
-| dueBlockHeight of type: **Integer** | The block height (time) **up until which** collection of saving assets are allowed to be deposited in the locking contract by savers. The relation to the other two block height parameters (`expireBlockHeight`,`additionalBlockHeight`) is as follows: ![timeline](https://i.imgur.com/GyAfZAi.png)  |
-| expireBlockHeight of type: **Integer** | As described above, the block height after which users/savers can get their locked assets back, and claim their reward. |
-| banker of type: **Program** | The reference of the bank/institution issuing the contract. |
-| bankerKey of type: **PublicKey** | The banker's public key, to be checked against the entity signing a contract invocation (See the `cancel()` clause). |
+| assetBill of type: **Asset** | The certificate/bill asset that the user returns to the contract to receive his funds and reward. |
+| totalAmountBill of type: **Amount** | The total amount of `billAsset` issued by the bank/institution as a certificate.  |
+| totalAmountCapital of type: **Amount** | The total capital of reward assets, to be distributed as `gain` after the contract expiration at `expireBlockHeight`. Should be the same as `capitalAmount` initially, and become larger than `capitalAmount` as more and more `FixedLimitProfit` contracts break away and are created. |
+| expireBlockHeight of type: **Integer** | The block height after which savers are allowed to withdraw their initially locked assets, plus their reward. |
+| additionalBlockHeight of type: **Integer** | A block height later than `expireBlockHeight`, after which the bank/institution can cancel the contract and receive all unclaimed assets and profits. This acts as a failsafe. |
+| banker of type: **Program** | The reference of the bank/institution issuing the Profit contract, like in `FixedLimitCollect`. |
+| bankerKey of type: **PublicKey** | The banker's public key, to be checked against the entity signing a contract invocation (Again, see the `cancel()` clause). |
+
+**FixedLimitProfit.profit**
+
+**Description:** After `expireBlockHeight`, savers can send back the `billAsset`s (acting as certificates), to claim back their initial assets and receive their reward for having used the time deposit contract.
+
+| Parameter | Description |
+| ------ | ------ |
+| amountBill of type: **Amount** | The amount of `billAsset` deposited by the user/saver to the Profit contract. |
+| saver of type: **Program** | The Program reference of the saver of assets, to receive his/her locked initial assets and rewards.  |
+
+**FixedLimitProfit.cancel**
+
+| Parameter | Description |
+| ------ | ------ |
+| bankerSig of type: **Signature** | The signature of the cancel clause invocation, to be checked against `bankerKey` in the initial parameters and verify that the invoker is indeed the initial deployer of the `FixedLimitProfit` contract. |
+
+***
+
+### Example workflow
+
+The **Bank** decides to deploy `FixedLimitCollect` and `FixedLimitProfit`, to give an incentive to holders of a certain Asset (let's say `exampleToken`) not to instantly use it in the market, but keep it saved to receive a reward instead.
+It sets a limit/total (`totalAmountBill`) of assets it wants to keep saved and give a reward for - in this case, `totalAmountBill == 1000`.
+It also sets up a `FixedLimitProfit` contract with the separate reward capital - which could be another asset entirely (let's say `rewardAsset`). In this case, `totalAmountCapital == 2000`.
+
+Let us review a simple case. Two users, Alice and Bob, decide to act as savers and deposit their `exampleTokens`s in the time-locking contracts. Alice has `500 exampleToken`, and Bob holds another `500 exampleToken`.
+
+They deposit `500 exampleToken` each, and their gain is calculated at exactly 50% of the reward capital, so `1000 rewardAsset` each.
+When they deposit to the `FixedLimitCollect` contract, they receive `500 billAsset` each, as a certificate of their deposit. At the same time, new `FixedLimitProfit` contracts are dynamically created, holding their initial assets, their `500 exampleToken`s.
+
+After `expireBlockHeight`, Alice and Bob can return the certificate tokens, `billAsset` to the `FixedLimitProfit` contracts and:
+1. Get their assets back from the relevant dynamically created `FixedLimitProfit` contracts.
+2. Get their reward assets from the initially-created `FixedLimitProfit` contract.
+
+![example workflow](https://i.imgur.com/j1Vwm1R.png)
+
