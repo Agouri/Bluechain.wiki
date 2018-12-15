@@ -186,5 +186,5 @@ After `expireBlockHeight`, Alice and Bob can return the certificate tokens, `bil
 1. Get their assets back from the relevant dynamically created `FixedLimitProfit` contracts.
 2. Get their reward assets from the initially-created `FixedLimitProfit` contract.
 
-![example workflow](https://i.imgur.com/j1Vwm1R.png)
+![example workflow](https://i.imgur.com/xrMRewn.png)
 
