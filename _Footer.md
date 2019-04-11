@@ -1,4 +1,4 @@
-Wiki written and maintained by D. Sfounis && G. Vagenas, for the BlueChain project
+Wiki written and maintained by D. Sfounis && G. Vagenas, for the Bluechain project
 
 https://bluechain.tech
 
