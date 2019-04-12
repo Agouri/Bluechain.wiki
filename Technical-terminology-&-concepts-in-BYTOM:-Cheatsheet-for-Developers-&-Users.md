@@ -1,25 +1,4 @@
- - [ ] Test 1
- - [ ] Test 2
-
-
-
-1. UTXO (whole (+change) or merge) (BUTXO)
-1. quorum
-1. Faucet Mainnet/Testnet DONE
-1. Tensority DONE
-1. BMIP
-1. Sidechain
-1. xpub DONE
-1. private (root) & public key DONE
-1. control program
-1. transaction types (control program)
-1. smart contract DONE
-1. Bytom Virtual machine
-1. signature
-1. ASIC-friendliness ?
-1. Tensority
-1. node - bytomd / bytomcli
-1. API & websocket
+![enter image description here](https://i.imgur.com/vRxpPeW.png)
 
 ## Knowing BYTOM doesn't need to be difficult!
 
@@ -28,14 +7,17 @@ Getting to experience a whole new Blockchain system & cryptocurrency, among the 
 This is also the case for **developers**, especially ones coming from more traditional, non-blockchain backgrounds, or ones that haven't been in the space for long.
 And how can you develop your blockchain project on BYTOM effectively, if you're not confident with the terminology?
 
-It is for this reason that I've began gathering a *lexicon* of BYTOM terminology, a **cheatsheet of different terms** that will be useful to you, either as a Dev or a User, and would've definitely helped me when I started developing on BYTOM!
+It is for this reason that I've gathered a *lexicon* of BYTOM terminology, a **cheatsheet of different terms** that will be useful to you, either as a Dev or a User, and would've definitely helped me when I started developing on BYTOM!
 I've also tried to include charts & graphs wherever I think they help with the explanation.
 
 # Technical terminology & concepts in BYTOM: Cheatsheet for Developers & Users
 
 We will begin with the more general concepts, and move on to the developer-specific ones.
 
-### *Private Keys, Public Keys, xpub and root keys:* 
+ 1. [Private Keys, Public Keys, xpub and root keys](#section1)
+ 2. [Equity and BYTOM Smart Contracts](#section2)
+
+### <a id="section1"></a>*1. Private Keys, Public Keys, xpub and root keys:* 
 If you're in crypto, chances are you're familiar with [Public Key Cryptography (wiki)](https://en.wikipedia.org/wiki/Public-key_cryptography). It forms the security behind most cryptographic systems.
 
 You know the importance of your **private key**, and that if you lose it or expose it to the public, people can get access to your funds. But you might have also experienced people in BYTOM's sub-reddit, discord or Telegram channel recommending you **to be careful with giving our your root public key or xpub, too**. Why is that?
@@ -51,14 +33,14 @@ BYTOM takes care of this by creating **secondary (children) public keys**. You'v
 
 You are the master of all these children addresses, and you control the funds sent to each and every one of them -- however, people **cannot** see/calculate that the children addresses were derived from your **xpub**, therefore preserving your anonymity.
 
-### *Equity and BYTOM Smart Contracts*
+### <a id="section2"></a>*2. Equity and BYTOM Smart Contracts*
 
 Like many other Developer-oriented blockchains, BYTOM allows programmers to write and deploy Smart Contracts onto the chain.
 Smart Contracts are pieces of script, fully transparent to everyone, that perform *conditional* operations and transfers on chain assets -- much like a user can make a transaction on the BYTOM blockchain, Smart Contracts lock or unlock and transfer assets based on logical arguments.
 
 Smart Contracts are written in the **Equity** language, a high-level scripting language that is probably also [Turing Complete (wiki)](https://en.wikipedia.org/wiki/Turing_completeness), but I haven't bothered to prove it.
 
-### *Tensority*
+### <a id="section3"></a>*3. Tensority*
 
 Tensority is the Consensus mechanism for BYTOM. It's the algorithm according to which blockchain participants decide on if a new block is valid or not.
 
@@ -79,7 +61,7 @@ BYTOM's PoW approach with Tensority seeks to:
 For the more mathematically inclined among you, BYTOM has released an Academic paper on the specifics of the Tensority algorithm, [available on their main site](https://bytom.io/wp-content/themes/freddo/book/tensority-v1.2.pdf).
 Don't worry about the size, the paper itself is about 20 pages long. The rest of the 100 pages are the Data dump appendix, that they had to include in the paper.
 
-### *Mainnet/Testnet and Faucets*
+### <a id="section2"></a>*4. Mainnet/Testnet and Faucets*
 
 BYTOM operates multiple chains. The most well-known one is the **main chain**, the one you have your BTM on, also called the **Mainnet**.
 
@@ -87,8 +69,9 @@ For developers wanting to explore and develop, there is a chain that works ident
 BYTOM also operates the **GM chain**, but I haven't had a chance to explore that yet.
 
 The Testnet also has a **faucet**. An automated system that gives you **Testnet BTM assets** to use for your Smart Contracts, pay your gas costs and play around while developing. They work the same way as Mainnet BTM, but of course, don't have a monetary value.
+Faucet is accessible through Blockmeta, [direct link here](https://blockmeta.com/tools/faucet).
 
-### *BUTXO (BYTOM Unspent Transaction Output)*
+### <a id="section5"></a>*5. BUTXO (BYTOM Unspent Transaction Output)*
 
 This is one of the most misunderstood concepts, and I'll try to keep my description short. BYTOM's UTXO model is similar to Bitcoin's UTXOs.
 
