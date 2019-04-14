@@ -5,10 +5,10 @@ This article will describe the basic methodology of writing your Equity contract
 Keep in mind the **basic workflow** for Smart Contracts:
 ![smart contract workflow](https://i.imgur.com/WrQv80P.png)
 ### Table of Contents:
- 1. [## Write your Smart Contract](#section1)
- 2. [#### Compile your Smart Contract](#section2)
- 3. [###### Deploy your Smart Contract (lock an asset with it)](#section3)
- 4. [######## Use your Smart Contract (unlock the asset previously locked with it)](#section4)
+ 1. [Write your Smart Contract](#section1)
+ 2. [Compile your Smart Contract](#section2)
+ 3. [Deploy your Smart Contract (lock an asset with it)](#section3)
+ 4. [Use your Smart Contract (unlock the asset previously locked with it)](#section4)
 
 ## <a id="section1"></a> Section 1: Write your Smart Contract
 
@@ -37,11 +37,12 @@ So we've got:
 **Clauses**: `expire()`
 **>> `expire()` clause parameters:** `sig` of type: Signature.
 
-> ### SOME RESTRICTIONS APPLY HERE!
+> ### SECTION 1 RECAP \###
+> Everything here was pretty straightforward, I think. However, here's some thoughts behind some of our previous choices:
 > Parameters of type: Signature **CAN ONLY EXIST AS `Clause` parameters, not `Contract` parameters**. You can probably understand why:
-> Signatures are only exist when you're running a contract *clause*, which means you're performing a transaction. Signatures during contract deployment make no sense.
+> Signatures are only exist when you're running a contract *clause*, because you're actually sending a transaction (an invocation transaction). Signatures during contract *deployment* make no sense.
 > 
-> Instead, if you want *to specify owners to use in your clauses, during your `Contract` parameters, use variables of type `PublicKey`.
+> Instead, if you want **to specify *Identities, Owners, Addresses* to use inside your contract**, do so in your **Contract parameters**, by declaring variables of type `PublicKey`.
 
 
 ## <a id="section2"></a> Section 2: Compile your Smart Contract
@@ -145,6 +146,364 @@ So let's use the first child-pubkey as the `saver-key` for the compilation of ou
 }
 ```
 
-Now let's create the **Compilation payload**, using the pubkey and program hash (above) as the initialization parameter, before actually sending the Compilation request. Let's create a **compilation-payload.json** file, which contains:
+You will also need this Public Key's **associated Program hash**. It's a *Pay To Public Witness Key Hash Program* hash, and you'll have to get it through the Web interface of your BYTOM node for the time being. I'm still trying to figure out a way to painlessly get both Public Key and generated Program in one Step.
+So go to **`Accounts->View details->Addresses`** and find the *n-th* address, *n* being the order of the child Public Key that you picked -- in this example, we're using our first derivated address, so grab the **Program Hash** of the first Address.
 
-# EDIT EVERYTHING
+In this case, the Control Program is `001495a1295d75c30c4addd38476b78d3b652016694e` for PublicKey: `56dfddaf8553955a2396025c0c4c04c4a15204c1010dfc85668c47f6fef940f7`.
+
+Now let's create the **Compilation payload**, using the pubkey and program hash (above) as the initialization parameter, **before actually sending** the Compilation request. Let's create a **compilation-payload.json** file, which contains the contract code, and initializations for the 3 parameters:
+`expiationBlockHeight`, `saver` and `saver_key`.
+
+`compilation-payload.json`:
+```
+{
+	"contract": "contract LockPosition(expireBlockHeight: Integer, saver: Program, saver_key: PublicKey) locks lockAmount of lockAsset { clause expire(sig: Signature) { verify above(expireBlockHeight)  verify checkTxSig(saver_key, sig) lock lockAmount of lockAsset with saver } }",
+	"args": [
+		{"integer": 250000 },
+		{"string": "001495a1295d75c30c4addd38476b78d3b652016694e"},
+		{"string": "56dfddaf8553955a2396025c0c4c04c4a15204c1010dfc85668c47f6fef940f7"}
+	]
+}
+```
+**Ready** to compile and instantiate the Smart Contract! Send it over to the API like so:
+`curl -X POST localhost:9888/compile -d @/path/to/compilation-payload.json >> output.txt`
+
+You should receive a (huge) succesful JSON reply:
+```
+{
+  "status": "success",
+  "data": {
+    "name": "LockPosition",
+    "source": "contract LockPosition(expireBlockHeight: Integer, saver: Program, saver_key: PublicKey) locks lockAmount of lockAsset { clause expire(sig: Signature) { verify above(expireBlockHeight)  verify checkTxSig(saver_key, sig) lock lockAmount of lockAsset with saver } }",
+    "program": "2056dfddaf8553955a2396025c0c4c04c4a15204c1010dfc85668c47f6fef940f716001495a1295d75c30c4addd38476b78d3b652016694e0390d0037410cd9f697b7bae7cac6900c3c251547ac100c0",
+    "params": [
+      {
+        "name": "expireBlockHeight",
+        "type": "Integer"
+      },
+      {
+        "name": "saver",
+        "type": "Program"
+      },
+      {
+        "name": "saver_key",
+        "type": "PublicKey"
+      }
+    ],
+    "value": "lockAmount of lockAsset",
+    "clause_info": [
+      {
+        "name": "expire",
+        "params": [
+          {
+            "name": "sig",
+            "type": "Signature"
+          }
+        ],
+        "blockheight": [
+          "expireBlockHeight"
+        ],
+        "values": [
+          {
+            "name": "",
+            "program": "saver",
+            "asset": "lockAsset",
+            "amount": "lockAmount"
+          }
+        ]
+      }
+    ],
+    "opcodes": "0x56dfddaf8553955a2396025c0c4c04c4a15204c1010dfc85668c47f6fef940f7 0x001495a1295d75c30c4addd38476b78d3b652016694e 0x90d003 DEPTH 0xcd9f697b7bae7cac6900c3c251547ac1 FALSE CHECKPREDICATE",
+    "error": ""
+  }
+}
+```
+
+The important parts to keep here are the `program` field, and also take a look at the `opcodes` field. These are the translated instructions of our contract.
+
+> ### SECTION 2 RECAP \###
+> What did we do? We *compiled and instantiated* the Smart Contract, in essence we gave our logic to the compiler and received a set of instructions that *will work* according to this logic.
+> 
+> We made an **empty shell** of a smart contract that, when it holds assets, it will control them like we want it to, and will unlock them according to our conditions.
+
+## <a id="section3"></a> Section 3: Deploy your Smart Contract (actually lock some assets)
+Time to give something for the Smart Contract to hold onto, so it becomes useful.
+In our example, assets transferred to the `LockPosition` contract will remain lock (the contract will return `FAIL` at any attempts to unlock it), until it receives an invocation transaction that is **(a)** signed by the proper address and **(b)** is received later than `expirationBlockHeight`.
+
+We're going to **build, sign and broadcast** a transaction to send a `CustomAsset` to the contract.
+This transaction will have a `GAS` expenditure (required), an expenditure of the asset itself, and we're going to denote who's going to control the assets as the transaction's output. Guess who -- the Program Hash of the contract, obtained previously! 
+
+Let's create the `build-contractLoad-tx-payload.json` first:
+```
+{
+  "base_transaction": null,
+  "actions": [
+    {
+      "account_id": "0R8D5C17G0A02",
+      "amount": 10000000,
+      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "type": "spend_account"
+    },
+    {
+      "account_id": "0R8D5C17G0A02",
+      "amount": 10000000000,
+      "asset_id": "bd7ac31cb2a50619d104498a6f94f81dd917f8f76884495611c838668b14a823",
+      "type": "spend_account"
+    },
+    {
+      "amount": 10000000000,
+      "asset_id": "bd7ac31cb2a50619d104498a6f94f81dd917f8f76884495611c838668b14a823",
+      "control_program": "2056dfddaf8553955a2396025c0c4c04c4a15204c1010dfc85668c47f6fef940f716001495a1295d75c30c4addd38476b78d3b652016694e0390d0037410cd9f697b7bae7cac6900c3c251547ac100c0",
+      "type": "control_program"
+    }
+  ],
+  "ttl": 0,
+  "time_range": 1521625823
+}
+```
+Some things to note here:
+
+ - Plug in your own account ID and custom Asset hash, also your contract program hash, obtained previously.
+ - All amounts have to be multiplied by `10^8`. This is how most blockchain transactions do decimals, they just represent them as integers. The actual amount, as you may imagine, is the number you see here divided by `10^8`.
+ - I'm spending 1 BTM as GAS, which is probably too much but I'd like to be safe and have my tx confirmed.
+ - I'm sending 100 of `CustomAsset`to the contract
+ - The amount spent by me and the amount that ends up to the Contract has to match!
+
+Make sure you have 1 BTM in your account, and go ahead and send the transaction over to the API:
+`curl -X POST localhost:9888/build-transaction -d @/path/to/build-contractLoad-tx-payload.json >> output.txt`
+If successful, we receive a **build transaction success reply** like this:
+```
+{
+  "status": "success",
+  "data": {
+    "raw_transaction": "0701dfd5c8d50502015f015d6291f2d399bf5a60ebbc4ad204015968600e859cca8bad3ae6c3aa9bf1399c37ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80e1eb170101160014c1b1ea8ef38e313c5817623ff9f209646c86911b01000160015e6291f2d399bf5a60ebbc4ad204015968600e859cca8bad3ae6c3aa9bf1399c37bd7ac31cb2a50619d104498a6f94f81dd917f8f76884495611c838668b14a8238090dfc04a000116001495a1295d75c30c4addd38476b78d3b652016694e010003013cffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80b48913011600146c18bd93f068698c5e068300a30c2fadf378ba2100013dbd7ac31cb2a50619d104498a6f94f81dd917f8f76884495611c838668b14a82380c8afa0250116001468f935f9390751c86a268fbd51bcb2bec1b4aa2b000177bd7ac31cb2a50619d104498a6f94f81dd917f8f76884495611c838668b14a82380c8afa02501502056dfddaf8553955a2396025c0c4c04c4a15204c1010dfc85668c47f6fef940f716001495a1295d75c30c4addd38476b78d3b652016694e0390d0037410cd9f697b7bae7cac6900c3c251547ac100c000",
+    "signing_instructions": [
+      {
+        "position": 0,
+        "witness_components": [
+          {
+            "type": "raw_tx_signature",
+            "quorum": 1,
+            "keys": [
+              {
+                "xpub": "b303867c51874797dc1d3071b87b4650028326894726d3abc565331555702f557f6f18ece8ece1079a776a994d624f4b956f99b5afe241043336b2413834b842",
+                "derivation_path": [
+                  "2c000000",
+                  "99000000",
+                  "01000000",
+                  "01000000",
+                  "05000000"
+                ]
+              }
+            ],
+            "signatures": null
+          },
+          {
+            "type": "data",
+            "value": "2213c240bb0bfd9835fabf4ed169d0ab5d4bffe769ab7215c7b7c59d2be2f1da"
+          }
+        ]
+      },
+      {
+        "position": 1,
+        "witness_components": [
+          {
+            "type": "raw_tx_signature",
+            "quorum": 1,
+            "keys": [
+              {
+                "xpub": "b303867c51874797dc1d3071b87b4650028326894726d3abc565331555702f557f6f18ece8ece1079a776a994d624f4b956f99b5afe241043336b2413834b842",
+                "derivation_path": [
+                  "2c000000",
+                  "99000000",
+                  "01000000",
+                  "00000000",
+                  "01000000"
+                ]
+              }
+            ],
+            "signatures": null
+          },
+          {
+            "type": "data",
+            "value": "56dfddaf8553955a2396025c0c4c04c4a15204c1010dfc85668c47f6fef940f7"
+          }
+        ]
+      }
+    ],
+    "fee": 10000000,
+    "allow_additional_actions": false
+  }
+}
+```
+Pay attention to the huge `raw_transaction` field, as well as the whole `data` field in general. It contains everything. We're going to grab all of it, and sign it.
+
+Now we need to ***sign*** this previous transaction, through the API's `sign-transaction` method.
+Let's create our **`sign-contractLoad-tx-payload.json`**, which contains 2 fields: **our `password`, and the whole `data` field from the previous result, which is a `Transaction` object itself -- *We're literally copypasting the whole transaction object***:
+```
+{
+  "password": "YOUR_PASS_HERE",
+  "transaction": {
+    "raw_transaction": "0701dfd5c8d50502015f015d6291f2d399bf5a60ebbc4ad204015968600e859cca8bad3ae6c3aa9bf1399c37ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80e1eb170101160014c1b1ea8ef38e313c5817623ff9f209646c86911b01000160015e6291f2d399bf5a60ebbc4ad204015968600e859cca8bad3ae6c3aa9bf1399c37bd7ac31cb2a50619d104498a6f94f81dd917f8f76884495611c838668b14a8238090dfc04a000116001495a1295d75c30c4addd38476b78d3b652016694e010003013cffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80b48913011600146c18bd93f068698c5e068300a30c2fadf378ba2100013dbd7ac31cb2a50619d104498a6f94f81dd917f8f76884495611c838668b14a82380c8afa0250116001468f935f9390751c86a268fbd51bcb2bec1b4aa2b000177bd7ac31cb2a50619d104498a6f94f81dd917f8f76884495611c838668b14a82380c8afa02501502056dfddaf8553955a2396025c0c4c04c4a15204c1010dfc85668c47f6fef940f716001495a1295d75c30c4addd38476b78d3b652016694e0390d0037410cd9f697b7bae7cac6900c3c251547ac100c000",
+    "signing_instructions": [
+      {
+        "position": 0,
+        "witness_components": [
+          {
+            "type": "raw_tx_signature",
+            "quorum": 1,
+            "keys": [
+              {
+                "xpub": "b303867c51874797dc1d3071b87b4650028326894726d3abc565331555702f557f6f18ece8ece1079a776a994d624f4b956f99b5afe241043336b2413834b842",
+                "derivation_path": [
+                  "2c000000",
+                  "99000000",
+                  "01000000",
+                  "01000000",
+                  "05000000"
+                ]
+              }
+            ],
+            "signatures": null
+          },
+          {
+            "type": "data",
+            "value": "2213c240bb0bfd9835fabf4ed169d0ab5d4bffe769ab7215c7b7c59d2be2f1da"
+          }
+        ]
+      },
+      {
+        "position": 1,
+        "witness_components": [
+          {
+            "type": "raw_tx_signature",
+            "quorum": 1,
+            "keys": [
+              {
+                "xpub": "b303867c51874797dc1d3071b87b4650028326894726d3abc565331555702f557f6f18ece8ece1079a776a994d624f4b956f99b5afe241043336b2413834b842",
+                "derivation_path": [
+                  "2c000000",
+                  "99000000",
+                  "01000000",
+                  "00000000",
+                  "01000000"
+                ]
+              }
+            ],
+            "signatures": null
+          },
+          {
+            "type": "data",
+            "value": "56dfddaf8553955a2396025c0c4c04c4a15204c1010dfc85668c47f6fef940f7"
+          }
+        ]
+      }
+    ],
+    "fee": 10000000,
+    "allow_additional_actions": false
+  }
+}
+```
+
+Check it out: The `transaction` field in this JSON is the same as the `data` field received as a reply from `build-transaction`, previously. Let's send this over to the API's `sign-transaction` method:
+
+`curl -X POST localhost:9888/sign-transaction -d @/path/to/sign-contractLoad-tx-payload.json >> output.txt`
+
+And once again, we receive a (huge) successful reply:
+```
+{
+  "status": "success",
+  "data": {
+    "transaction": {
+      "raw_transaction": "0701dfd5c8d50502015f015d6291f2d399bf5a60ebbc4ad204015968600e859cca8bad3ae6c3aa9bf1399c37ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80e1eb170101160014c1b1ea8ef38e313c5817623ff9f209646c86911b630240210a430b7f6b5617586362289e951459f58cf09f0d12d155cd95c148038641a039cdb81a178ccef5c244fdc1cb96b09448d34df53b97be2a4ac65bbac4fd7d0b202213c240bb0bfd9835fabf4ed169d0ab5d4bffe769ab7215c7b7c59d2be2f1da0160015e6291f2d399bf5a60ebbc4ad204015968600e859cca8bad3ae6c3aa9bf1399c37bd7ac31cb2a50619d104498a6f94f81dd917f8f76884495611c838668b14a8238090dfc04a000116001495a1295d75c30c4addd38476b78d3b652016694e630240dbe36cc174db1cb5d46b034a806ec2aac74f795a2669320bede685bdb096f75803f872c23eed7c816ed9dbdbee7fc168523d21082bf190839a40574a230186052056dfddaf8553955a2396025c0c4c04c4a15204c1010dfc85668c47f6fef940f703013cffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80b48913011600146c18bd93f068698c5e068300a30c2fadf378ba2100013dbd7ac31cb2a50619d104498a6f94f81dd917f8f76884495611c838668b14a82380c8afa0250116001468f935f9390751c86a268fbd51bcb2bec1b4aa2b000177bd7ac31cb2a50619d104498a6f94f81dd917f8f76884495611c838668b14a82380c8afa02501502056dfddaf8553955a2396025c0c4c04c4a15204c1010dfc85668c47f6fef940f716001495a1295d75c30c4addd38476b78d3b652016694e0390d0037410cd9f697b7bae7cac6900c3c251547ac100c000",
+      "signing_instructions": [
+        {
+          "position": 0,
+          "witness_components": [
+            {
+              "type": "raw_tx_signature",
+              "quorum": 1,
+              "keys": [
+                {
+                  "xpub": "b303867c51874797dc1d3071b87b4650028326894726d3abc565331555702f557f6f18ece8ece1079a776a994d624f4b956f99b5afe241043336b2413834b842",
+                  "derivation_path": [
+                    "2c000000",
+                    "99000000",
+                    "01000000",
+                    "01000000",
+                    "05000000"
+                  ]
+                }
+              ],
+              "signatures": [
+                "210a430b7f6b5617586362289e951459f58cf09f0d12d155cd95c148038641a039cdb81a178ccef5c244fdc1cb96b09448d34df53b97be2a4ac65bbac4fd7d0b"
+              ]
+            },
+            {
+              "type": "data",
+              "value": "2213c240bb0bfd9835fabf4ed169d0ab5d4bffe769ab7215c7b7c59d2be2f1da"
+            }
+          ]
+        },
+        {
+          "position": 1,
+          "witness_components": [
+            {
+              "type": "raw_tx_signature",
+              "quorum": 1,
+              "keys": [
+                {
+                  "xpub": "b303867c51874797dc1d3071b87b4650028326894726d3abc565331555702f557f6f18ece8ece1079a776a994d624f4b956f99b5afe241043336b2413834b842",
+                  "derivation_path": [
+                    "2c000000",
+                    "99000000",
+                    "01000000",
+                    "00000000",
+                    "01000000"
+                  ]
+                }
+              ],
+              "signatures": [
+                "dbe36cc174db1cb5d46b034a806ec2aac74f795a2669320bede685bdb096f75803f872c23eed7c816ed9dbdbee7fc168523d21082bf190839a40574a23018605"
+              ]
+            },
+            {
+              "type": "data",
+              "value": "56dfddaf8553955a2396025c0c4c04c4a15204c1010dfc85668c47f6fef940f7"
+            }
+          ]
+        }
+      ],
+      "fee": 10000000,
+      "allow_additional_actions": false
+    },
+    "sign_complete": true
+  }
+}
+```
+
+Take note of the **`raw_transaction`** field -- We still have one final step here, to broadcast the transaction and let the network confirm it, through the API's `submit-transaction` method.
+
+This is easily done in one line. We don't need to prepare a payload for this final small step. Get the `raw_transaction_field` from the step above (in this case: `0701dfd5c8d50502015f0...`) and just pass it like so:
+
+`curl -X POST localhost:9888/submit-transaction -d '{ "raw_transaction":"0701dfd5c8d50502015f015d6291f2d399bf5a60ebbc4ad204015968600e859cca8bad3ae6c3aa9bf1399c37ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80e1eb170101160014c1b1ea8ef38e313c5817623ff9f209646c86911b630240210a430b7f6b5617586362289e951459f58cf09f0d12d155cd95c148038641a039cdb81a178ccef5c244fdc1cb96b09448d34df53b97be2a4ac65bbac4fd7d0b202213c240bb0bfd9835fabf4ed169d0ab5d4bffe769ab7215c7b7c59d2be2f1da0160015e6291f2d399bf5a60ebbc4ad204015968600e859cca8bad3ae6c3aa9bf1399c37bd7ac31cb2a50619d104498a6f94f81dd917f8f76884495611c838668b14a8238090dfc04a000116001495a1295d75c30c4addd38476b78d3b652016694e630240dbe36cc174db1cb5d46b034a806ec2aac74f795a2669320bede685bdb096f75803f872c23eed7c816ed9dbdbee7fc168523d21082bf190839a40574a230186052056dfddaf8553955a2396025c0c4c04c4a15204c1010dfc85668c47f6fef940f703013cffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80b48913011600146c18bd93f068698c5e068300a30c2fadf378ba2100013dbd7ac31cb2a50619d104498a6f94f81dd917f8f76884495611c838668b14a82380c8afa0250116001468f935f9390751c86a268fbd51bcb2bec1b4aa2b000177bd7ac31cb2a50619d104498a6f94f81dd917f8f76884495611c838668b14a82380c8afa02501502056dfddaf8553955a2396025c0c4c04c4a15204c1010dfc85668c47f6fef940f716001495a1295d75c30c4addd38476b78d3b652016694e0390d0037410cd9f697b7bae7cac6900c3c251547ac100c000"}' >> output.txt`
+
+You should receive a basic success message back:
+```
+{
+  "status": "success",
+  "data": {
+    "tx_id": "54f999606b6fbedab0babfc85f10994110b307aef99f53221fc5c2f4379b47ee"
+  }
+}
+```
+Our transaction is off :)
+Check your node, you're going to have an unconfirmed, broadcasted transaction under the *Transactions* menu. Give it 30 seconds and it's going to get confirmed.
+**Our contract is now loaded and locks an actual asset!**
+
+> ### SECTION 3 RECAP \###
+> We sent an asset from our account to the Smart Contract, so it actually has an asset to control and lock. That's the whole point. Note that the Smart Contract "lives" and is deployed on the BYTOM Blockchain at this point. It doesn't belong to either us or the end-user. We've achieved **trustlessess**.
+> 
+> Now, we'll move on to actually trying to unlock the Smart Contract by invoking one of its clauses, and see if it actually works.
+
+## <a id="section4"></a> Section 4: Unlocking the asset being controlled by our Smart Contract (invoking some of its Clauses)
