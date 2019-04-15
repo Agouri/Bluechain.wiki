@@ -4,6 +4,7 @@
 *The article might seem big, but it's neither complex or lengthy. There's a lot of pasted code that makes it seem longer than it really is!*
 
 *Also keep in mind the **basic workflow** for Smart Contracts, during this guide:*
+
 ![smart contract workflow](https://i.imgur.com/gs9v8Qk.png)
 ### Table of Contents:
  1. [Write your Smart Contract](#section1)
