@@ -704,8 +704,8 @@ You can continue by signing and broadcasting the above transaction just like we 
 
 ## <a id="about"></a>About the author
 My name is Dimitris Sfounis, and I'm a senior of Computer Science in the Aristotle University of Thessaloniki, in Greece. I've been programming in the blockchain field for the past 3 years, starting from Bitcoin, then NEO, and now BYTOM. I also maintain a personal page and blog -- [https://dsfounis.com](https://dsfounis.com)
-I myself run a project on BYTOM, [Bluechain](https://bluechain.tech).
 
+I also run my own project on BYTOM, [Bluechain](https://bluechain.tech).
 Through my experiences with BYTOM, and even as Bluechain is starting to take its first shy steps towrads the real world and its challenges, I've come to recognize BYTOM as one of the most powerful PoW framework for blockchain development.
 
 I hope this guide wasn't too heavy. I understand that terminology might be convoluted or difficult at times, and BYTOM's English documentation is not as extensive as the Chinese one, but the tools it offers are unrivaled. 
