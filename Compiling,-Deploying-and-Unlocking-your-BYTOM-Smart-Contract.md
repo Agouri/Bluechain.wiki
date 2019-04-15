@@ -6,7 +6,7 @@
 *Also keep in mind the **basic workflow** for Smart Contracts, during this guide:*
 
 ![smart contract workflow](https://i.imgur.com/gs9v8Qk.png)
-### Table of Contents:
+## Table of Contents:
  1. [Write your Smart Contract](#section1)
  2. [Compile your Smart Contract](#section2)
  3. [Deploy your Smart Contract (lock an asset with it)](#section3)
