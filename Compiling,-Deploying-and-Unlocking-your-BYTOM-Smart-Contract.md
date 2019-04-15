@@ -1,9 +1,10 @@
 # Compiling, deploying and running your BYTOM Smart Contract
+### Introduction 
+*This article will describe the basic methodology of writing your Equity contract, compiling it, deploying it on the BYTOM blockchain, then running some of its Clauses to unlock it.*
+*The article might seem big, but it's neither complex or lengthy. There's a lot of pasted code that makes it seem longer than it really is!*
 
-This article will describe the basic methodology of writing your Equity contract, compiling it, deploying it on the BYTOM blockchain, then running some of its Clauses to unlock it.
-
-Keep in mind the **basic workflow** for Smart Contracts:
-![smart contract workflow](https://i.imgur.com/WrQv80P.png)
+*Also keep in mind the **basic workflow** for Smart Contracts, during this guide:*
+![smart contract workflow](https://i.imgur.com/gs9v8Qk.png)
 ### Table of Contents:
  1. [Write your Smart Contract](#section1)
  2. [Compile your Smart Contract](#section2)
@@ -500,10 +501,14 @@ You should receive a basic success message back:
 Our transaction is off :)
 Check your node, you're going to have an unconfirmed, broadcasted transaction under the *Transactions* menu. Give it 30 seconds and it's going to get confirmed.
 **Our contract is now loaded and locks an actual asset!**
+![enter image description here](https://i.imgur.com/V3rz2NP.png)
 
 > ### SECTION 3 RECAP \###
 > We sent an asset from our account to the Smart Contract, so it actually has an asset to control and lock. That's the whole point. Note that the Smart Contract "lives" and is deployed on the BYTOM Blockchain at this point. It doesn't belong to either us or the end-user. We've achieved **trustlessess**.
 > 
 > Now, we'll move on to actually trying to unlock the Smart Contract by invoking one of its clauses, and see if it actually works.
 
-## <a id="section4"></a> Section 4: Unlocking the asset being controlled by our Smart Contract (invoking some of its Clauses)
+## <a id="section4"></a> Section 4: Unlocking the asset being controlled by our Smart Contract (invoking its *Clauses*)
+The final step is to actually use the Smart Contract and let it decide, as per its internal logic -- the one *we* gave it -- to unlock an asset or deny unlocking.
+
+For that, 
