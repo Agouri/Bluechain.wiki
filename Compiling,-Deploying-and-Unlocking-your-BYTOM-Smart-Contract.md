@@ -4,13 +4,13 @@
 *The article might seem big, but it's neither complex or lengthy. There's a lot of pasted code that makes it seem longer than it really is!*
 
 *Also keep in mind the **basic workflow** for Smart Contracts, during this guide:*
-
 ![smart contract workflow](https://i.imgur.com/gs9v8Qk.png)
-## Table of Contents:
+### Table of Contents:
  1. [Write your Smart Contract](#section1)
  2. [Compile your Smart Contract](#section2)
  3. [Deploy your Smart Contract (lock an asset with it)](#section3)
  4. [Use your Smart Contract (unlock the asset previously locked with it)](#section4)
+ 5. [About the author](#about)
 
 ## <a id="section1"></a> Section 1: Write your Smart Contract
 
@@ -131,7 +131,7 @@ So:
 > in a file so you can keep track of them and organize your workflow.
 
 ***Success!*** These are the children public-keys of our root public key, our xpub. We are the owners and controllers of all of these.
-Pick any pubkey from the `pubkey_infos` array that you like. I usually go with the first child-pubkey.
+Pick any pubkey from the `pubkey_infos` array that you like. I usually go with the **first** child-pubkey.
 ***Be careful***, your `xpub` is considered to be sensitive, so don't leak it.
 
 So let's use the first child-pubkey as the `saver-key` for the compilation of our `LockPosition` Smart Contract. Write the key down, **along with its derivation path**.
@@ -339,9 +339,9 @@ If successful, we receive a **build transaction success reply** like this:
 }
 ```
 Pay attention to the huge `raw_transaction` field, as well as the whole `data` field in general. It contains everything. We're going to grab all of it, and sign it.
-
+<a id="signing"></a>
 Now we need to ***sign*** this previous transaction, through the API's `sign-transaction` method.
-Let's create our **`sign-contractLoad-tx-payload.json`**, which contains 2 fields: **our `password`, and the whole `data` field from the previous result, which is a `Transaction` object itself -- *We're literally copypasting the whole transaction object***:
+Let's create our **`sign-contractLoad-tx-payload.json`**, which contains 2 fields: **our `password`, and the whole `"data"` field from the previous result, which is a `Transaction` object itself -- *We're literally copypasting the whole Transaction object***:
 ```
 {
   "password": "YOUR_PASS_HERE",
@@ -502,14 +502,210 @@ You should receive a basic success message back:
 Our transaction is off :)
 Check your node, you're going to have an unconfirmed, broadcasted transaction under the *Transactions* menu. Give it 30 seconds and it's going to get confirmed.
 **Our contract is now loaded and locks an actual asset!**
-![enter image description here](https://i.imgur.com/V3rz2NP.png)
+![transaction sent!](https://i.imgur.com/V3rz2NP.png)
 
 > ### SECTION 3 RECAP \###
 > We sent an asset from our account to the Smart Contract, so it actually has an asset to control and lock. That's the whole point. Note that the Smart Contract "lives" and is deployed on the BYTOM Blockchain at this point. It doesn't belong to either us or the end-user. We've achieved **trustlessess**.
 > 
 > Now, we'll move on to actually trying to unlock the Smart Contract by invoking one of its clauses, and see if it actually works.
 
-## <a id="section4"></a> Section 4: Unlocking the asset being controlled by our Smart Contract (invoking its *Clauses*)
+## <a id="section4"></a> Section 4: Unlock the Asset being controlled by our Smart Contract (invoking its *Clauses*)
 The final step is to actually use the Smart Contract and let it decide, as per its internal logic -- the one *we* gave it -- to unlock an asset or deny unlocking.
 
-For that, 
+For that, we need to spend the Smart Contract's UTXO. Strange, right? -- The UTXO doesn't belong to us.
+Normally, if you ever try to spend the UTXO of another user's transaction, you will fail because you'll be unable to sign the transaction succesfully (as you do not have the other user's keys).
+The Smart Contract UTXO, however, will allow you to spend its load UTXO ***if you manage to meet its internal conditions***, its logic, that was set when it was created.
+
+First of all, let's get the Smart Contract's UTXO identifiers.
+To do that, we send the whole Transaction (the txid) to the `list-unspent-outputs` function in the API, and it will return *the Unspent Outputs of that Transaction*.
+Create a simple **`get-contract-UTXO-payload.json`**:
+```
+{
+  "id": "49b2f4bfe20e39694f5bfc44f6005561625008b240fad24de2022527feef6086",
+  "smart_contract": true
+}
+```
+
+We use the Output ID in the Transaction that we sent earlier to the Smart Contract, the one that loaded it.
+**To find it**, go to the Transaction that you used to load up the Contract, and check out its Outputs. Find the Output (probably of type: `control`) that points to the Contract hash address we used previously, and get the Output ID.
+
+> ***To do that programmatically***, you can use the API's `get-transaction` function. Pass it the transaction ID we got at the end of Section 3, and it'll give you back the transaction's complete data, including a list of Outputs.
+
+Don't forget, we also need the **"smart_contract": true** identifier too, otherwise we'll get a result that misses important data.
+
+Now go ahead and send it to the `list-unspent-outputs` method of the BYTOM API:
+`curl -X POST localhost:9888/list-unspent-outputs -d @/path/to/get-contract-UTXO-payload.json >> output.txt`
+
+We receive the following reply:
+```
+{
+  "status": "success",
+  "data": [
+    {
+      "account_alias": "",
+      "id": "49b2f4bfe20e39694f5bfc44f6005561625008b240fad24de2022527feef6086",
+      "asset_id": "bd7ac31cb2a50619d104498a6f94f81dd917f8f76884495611c838668b14a823",
+      "asset_alias": "CUSTOMASSET",
+      "amount": 10000000000,
+      "account_id": "",
+      "address": "",
+      "control_program_index": 0,
+      "program": "2056dfddaf8553955a2396025c0c4c04c4a15204c1010dfc85668c47f6fef940f716001495a1295d75c30c4addd38476b78d3b652016694e0390d0037410cd9f697b7bae7cac6900c3c251547ac100c0",
+      "source_id": "b76c5ce9f98bc893135087ddb6ccd99f932f44244635021d8849072723b5572f",
+      "source_pos": 2,
+      "valid_height": 0,
+      "change": false,
+      "derive_rule": 0
+    }
+  ]
+}
+```
+By the way, let's talk a little about the `program` field of the above reply:
+BYTOM, along with any self-respecting blockchain, is supposed to be **transparent**.
+
+Indeed, the program hash above is the *compiled result of our code*. We received it here, we also got it when we first compiled the contract.
+You can send it around to **anyone**, and when they pass it to the API's `decode-program`, they themselves can look at the source code of the contract, before actually using it.
+
+This is how transparency is achieved. Both parties at both ends of a Smart Contract can read to the **immutable** source code and inner workings of the contract, before actually using it.
+
+Anyway, moving on to actually unlocking the Smart Contract:
+We essentially **have to spend the contract's UTXO, and control the assets**.
+We will build a transaction that with 3 actions:
+- A `spend_account_unspent_output` Action that passes arguments to the contract to "negotiate" with it and try to unlock the assets held within it.
+	- The arguments depend on the Clause we're invoking. Our clause for the contract of this example requires a single `Signature` as a parameter.
+	- To provide that, we will send over our `xpub` and a `derivation_path`, so the network can produce the matching child keys, and test them against the Smart Contract's initialized conditions.
+- A `control` Action, which will give control of the unlocked assets (if successful) to an address of ours.
+	- A control action takes an Adress `Program` as an argument, not the address itself, keep that in mind.
+	- The receiving, control address doesn't necessarily have to be the same as the one signing the transaction. The signature should only be correct up to the point where it's getting verified by the Clause.
+- A `spend` Action, for the transaction's GAS cost.
+
+We will then Sign and Broadcast this transaction to the network -- and if everything goes well, the Smart Contract will unlock.
+
+Let's create a **`build-contractUnlock-tx-payload.json`**:
+```
+{
+  "base_transaction": null,
+  "actions": [
+    {
+      "type": "spend_account_unspent_output",
+      "output_id": "49b2f4bfe20e39694f5bfc44f6005561625008b240fad24de2022527feef6086",
+      "arguments": [
+        {
+          "type": "raw_tx_signature",
+          "raw_data": {
+            "xpub": "b303867c51874797dc1d3071b87b4650028326894726d3abc565331555702f557f6f18ece8ece1079a776a994d624f4b956f99b5afe241043336b2413834b842",
+            "derivation_path": [
+              "2c000000",
+              "99000000",
+              "01000000",
+              "00000000",
+              "01000000"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "type": "control_program",
+      "asset_id": "bd7ac31cb2a50619d104498a6f94f81dd917f8f76884495611c838668b14a823",
+      "amount": 10000000000,
+      "control_program": "001495a1295d75c30c4addd38476b78d3b652016694e"
+    },
+    {
+      "type": "spend_account",
+      "asset_id": "ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff",
+      "amount": 10000000,
+      "account_id": "0R8D5C17G0A02"
+    }
+  ],
+  "ttl": 0,
+  "time_range": 1521625823
+}
+```
+Now, before actually building the transaction, let's take a step-by-step look at what fields we included in it:
+
+- For the `spend_account_unspent_output` Action:
+	- `output_id` is the contract load transaction's unspent UTXO, obtained earlier.
+	- `arguments` contains only what's needed for the signature -- our `xpub`, and the `derivation_path` through which the publicKey will get produced. *If the transaction is broadcast succesfully, it means that we've provided the proper signature for the transaction itself, therefore for the xpub, and therefore it is valid for the contract to produce the signature.*
+**Make sure you're filling in the `derivation_path` correctly**.
+- For the `control` Action:
+	- Make sure the amount of assets that you want this address to control, after they get unlocked from the Smart Contract, is the same as the ones in the locking transaction's UTXO, the one we're using right now.
+- For the `spend_account` Action:
+	- Easy enough. Just make sure the GAS is enough. Here, we're giving it `0.1 BTM`. If the transaction reports `STACK_UNDERFUL` failure, you're giving too much, if the transaction remains **unconfirmed** after signing and broadcasting it, and you can't see any other reason for it, you might be sending too little.
+
+That's all for now. Let's send it over to the BYTOM API's `build-transaction` API:
+`curl -X POST localhost/build-transaction -d @/path/to/build-contractUnlock-tx-payload.json >> output.txt`:
+
+And the reply, if everything went correctly:
+```
+{
+  "status": "success",
+  "data": {
+    "raw_transaction": "0701dfd5c8d50502019b01019801b76c5ce9f98bc893135087ddb6ccd99f932f44244635021d8849072723b5572fbd7ac31cb2a50619d104498a6f94f81dd917f8f76884495611c838668b14a82380c8afa0250201502056dfddaf8553955a2396025c0c4c04c4a15204c1010dfc85668c47f6fef940f716001495a1295d75c30c4addd38476b78d3b652016694e0390d0037410cd9f697b7bae7cac6900c3c251547ac100c00100015f015db76c5ce9f98bc893135087ddb6ccd99f932f44244635021d8849072723b5572fffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff80b4891300011600146c18bd93f068698c5e068300a30c2fadf378ba21010002013dbd7ac31cb2a50619d104498a6f94f81dd917f8f76884495611c838668b14a82380c8afa0250116001495a1295d75c30c4addd38476b78d3b652016694e00013cffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffc09dd810011600148ffec1b9c1da15246bdeaae5ab0bdd2c47fb956900",
+    "signing_instructions": [
+      {
+        "position": 0,
+        "witness_components": [
+          {
+            "type": "raw_tx_signature",
+            "quorum": 1,
+            "keys": [
+              {
+                "xpub": "b303867c51874797dc1d3071b87b4650028326894726d3abc565331555702f557f6f18ece8ece1079a776a994d624f4b956f99b5afe241043336b2413834b842",
+                "derivation_path": [
+                  "2c000000",
+                  "99000000",
+                  "01000000",
+                  "00000000",
+                  "01000000"
+                ]
+              }
+            ],
+            "signatures": null
+          }
+        ]
+      },
+      {
+        "position": 1,
+        "witness_components": [
+          {
+            "type": "raw_tx_signature",
+            "quorum": 1,
+            "keys": [
+              {
+                "xpub": "b303867c51874797dc1d3071b87b4650028326894726d3abc565331555702f557f6f18ece8ece1079a776a994d624f4b956f99b5afe241043336b2413834b842",
+                "derivation_path": [
+                  "2c000000",
+                  "99000000",
+                  "01000000",
+                  "01000000",
+                  "06000000"
+                ]
+              }
+            ],
+            "signatures": null
+          },
+          {
+            "type": "data",
+            "value": "8825dee0824cf2f471b4820426822aa4ade97aa4ddb470e4af6c71a1a56451e9"
+          }
+        ]
+      }
+    ],
+    "fee": 5000000,
+    "allow_additional_actions": false
+  }
+}
+```
+
+### That's it!
+You can continue by signing and broadcasting the above transaction just like we did in [the middle-part of Section 3](#signing) -- just copypasting the whole Transaction object of the `"data"` field returned here, sending it to `sign-transaction` along with your password, then broadcasting the raw tx.
+
+## <a id="about"></a>About the author
+My name is Dimitris Sfounis, and I'm a senior of Computer Science in the Aristotle University of Thessaloniki, in Greece. I've been programming in the blockchain field for the past 3 years, starting from Bitcoin, then NEO, and now BYTOM. I also maintain a personal page and blog -- [https://dsfounis.com](https://dsfounis.com)
+I myself run a project on BYTOM, [Bluechain](https://bluechain.tech).
+Through my experiences with BYTOM, and even as Bluechain is starting to take its first shy steps towrads the real world and its challenges, I've come to recognize BYTOM as one of the most powerful PoW framework for blockchain development.
+
+I hope this guide wasn't too heavy. I understand that terminology might be convoluted or difficult at times, and BYTOM's English documentation is not as extensive as the Chinese one, but the tools it offers are unrivaled. 
+Even if you have background in completely different blockchain environments, spend a little time in BYTOM and don't be afraid of it.
+Search around its code, check out its [official repository](https://github.com/bytom), take part in the Discord, Telegram and Wechat dev groups. You'll understand how powerful it is pretty fast :)
