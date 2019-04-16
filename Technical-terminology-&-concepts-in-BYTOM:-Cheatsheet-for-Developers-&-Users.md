@@ -7,7 +7,7 @@ Getting to experience a whole new Blockchain system & cryptocurrency, among the 
 This is also the case for **developers**, especially ones coming from more traditional, non-blockchain backgrounds, or ones that haven't been in the space for long.
 And how can you develop your blockchain project on BYTOM effectively, if you're not confident with the terminology?
 
-It is for this reason that I've gathered a *lexicon* of BYTOM terminology, a **cheatsheet of different terms** that will be useful to you, either as a Dev or a User, and would've definitely helped me when I started developing on BYTOM!
+It is for this reason that I've gathered a *lexicon* of BYTOM terminology, a ***cheatsheet of different terms*** that will be useful to you, either as a Dev or a User, and would've definitely helped me when I started developing on BYTOM!
 I've also tried to include charts & graphs wherever I think they help with the explanation.
 
 # Technical terminology & concepts in BYTOM: Cheatsheet for Developers & Users
