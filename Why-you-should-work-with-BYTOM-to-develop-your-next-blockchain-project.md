@@ -48,7 +48,7 @@ Its functions range from getting simple details about a `Transaction` object to 
 
 Additionally, apart from using your JSON request tool to talk to the API, BYTOM also maintains a [Java SDK](https://github.com/Bytom/bytom-java-sdk) and a [JS SDK](https://github.com/Bytom/Bytom-JS-SDK), and  the BYTOM Community maintains **SDKs in a myriad different languages (including Python, Ruby and PHP)**, as well as an **Equity Contract IDE** -- [Check it out](https://github.com/Bytom-Community).
 
-## <a id="section5"></a> 5 -- BYTOM is very lively -- Undergoes constant development and improvement
+## <a id="section5"></a> 5 -- BYTOM is very lively -- undergoes constant development and improvement
 
 BYTOM updates and improves constantly. What the company is working on is communicated weekly, in full detail. Commits and pushes on their repo happen every day.
 
@@ -76,4 +76,5 @@ BYTOM sports a full array of multi-OS desktop, Android and iOS wallets - full or
 
 ## <a id="section5"></a> 9 -- The team of BYTOM has an *admirable* vision -- and it shows through their actions
 
+> ### About the author:
 
