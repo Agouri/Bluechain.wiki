@@ -1,6 +1,6 @@
 ![banner](https://i.imgur.com/vRxpPeW.png)
 
-## Knowing BYTOM doesn't need to be difficult!
+## Knowing BYTOM doesn't need to be difficult
 
 Getting to experience a whole new Blockchain system & cryptocurrency, among the many others in the market, can be a daunting task. Every system has its own strengths and niches, each one does something differently to stand out from the rest, each one uses its own special terminology. **Users** can find this overwhelming.
 
