@@ -699,15 +699,18 @@ And the reply, if everything went correctly:
 }
 ```
 
-### That's it!
+#### That's it!
 You can continue by signing and broadcasting the above transaction just like we did in [the middle-part of Section 3](#signing) -- just copypasting the whole Transaction object of the `"data"` field returned here, sending it to `sign-transaction` along with your password, then broadcasting the raw tx.
 
-## <a id="about"></a>About the author
-My name is Dimitris Sfounis, and I'm a senior of Computer Science in the Aristotle University of Thessaloniki, in Greece. I've been programming in the blockchain field for the past 3 years, starting from Bitcoin, then NEO, and now BYTOM. I also maintain a personal page and blog -- [https://dsfounis.com](https://dsfounis.com)
+***
 
-I run my own project on BYTOM, [Bluechain](https://bluechain.tech) -- a blockchain-based system for the efficient recording, management and optimisation of environmental resource operations.
-Through my experiences with BYTOM, and now that Bluechain is starting to take its first shy steps towards the real world and its challenges, I've come to recognize BYTOM as one of the most powerful PoW frameworks for blockchain development.
-
-I hope this guide wasn't too heavy. I understand that terminology might be convoluted or difficult at times, and BYTOM's English documentation is not as extensive as the Chinese one, but the tools it offers are unrivaled. 
-Even if you have background in completely different blockchain environments, spend a little time in BYTOM and don't be afraid of it.
-Search around its code, check out its [official repository](https://github.com/bytom), take part in the Discord, Telegram and Wechat dev groups. You'll understand how powerful it is pretty fast :)
+> ### <a id="about"></a>About the author:
+> My name is Dimitris Sfounis, and I'm a senior of Computer Science in the Aristotle University of Thessaloniki, in Greece. I've been programming in the blockchain field for the past 3 years, starting from Bitcoin, then NEO, and now BYTOM. I also maintain a personal page and blog -- [https://dsfounis.com](https://dsfounis.com)
+>
+> I run my own project on BYTOM, [Bluechain](https://bluechain.tech) -- a blockchain-based system for the efficient recording, management and optimisation of environmental resource operations.
+>
+> Through my experiences with BYTOM, and now that Bluechain is starting to take its first shy steps towards the real world and its challenges, I've come to recognize BYTOM as one of the most powerful PoW frameworks for blockchain development.
+>
+> I hope this guide wasn't too heavy. I understand that terminology might be convoluted or difficult at times, and BYTOM's English documentation is not as extensive as the Chinese one, but the tools it offers are unrivaled. 
+> Even if you have background in completely different blockchain environments, spend a little time in BYTOM and don't be afraid of it.
+> Search around its code, check out its [official repository](https://github.com/bytom), take part in the Discord, Telegram and Wechat dev groups. You'll understand how powerful it is pretty quickly :)
