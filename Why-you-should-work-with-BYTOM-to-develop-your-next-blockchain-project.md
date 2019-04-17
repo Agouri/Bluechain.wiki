@@ -46,7 +46,7 @@ Rarely will you have to wait more than `30~40s` for a Transaction confirmation o
 Seriously, the BYTOM API is your best friend.
 Its functions range from getting simple details about a `Transaction` object to listing full pubkeys and children keys for an account, producing and decoding `Program` hashes and Smart Contract `UTXO`s, signing and broadcasting batches of transactions, anything you might need.
 
-Additionally, apart from using your JSON request tool to talk to the API, BYTOM also maintains a [Java SDK](https://github.com/Bytom/bytom-java-sdk) and a [JS SDK](https://github.com/Bytom/Bytom-JS-SDK), and  the BYTOM Community maintains **SDKs in a myriad different languages (including Python, Ruby and PHP)**, as well as an **Equity Contract IDE** -- [Check it out](https://github.com/Bytom-Community).
+Additionally, apart from using your JSON request tool to talk to the API, BYTOM also maintains a [Java SDK](https://github.com/Bytom/bytom-java-sdk) and a [JS SDK](https://github.com/Bytom/Bytom-JS-SDK), and  the BYTOM Community maintains **SDKs in a myriad different languages (including Python, Ruby and PHP)**, as well as a **WIP Equity Contract IDE** -- [Check it out](https://github.com/Bytom-Community).
 
 ## <a id="section5"></a> 5 -- BYTOM is very lively -- undergoes constant development and improvement
 
@@ -57,7 +57,13 @@ The project buzzes with life, and it feels **safe** to develop on a blockchain t
 
 If you can read Chinese, check out [news.8btc.com](https://news.8btc.com), one of their other lively dev & general-purpose communication channels.
 
-## <a id="section6"></a> 6 -- Official BYTOM Devs are amazingly helpful
+## <a id="section6"></a> 6 -- Lots of wallet/node types for your users
+
+A big part of building your project is having multiple paths of reaching your end-users, no matter what platform they're on.
+
+BYTOM sports a full array of multi-OS desktop, Android and iOS wallets - full or spv ones.
+
+## <a id="section7"></a> 7 -- Official BYTOM Devs are amazingly helpful
 The coders and repo maintainers behind BYTOM are incredible people in general.
 Are you stuck somewhere in your code? Want to ask about how a specific aspect of BYTOM works? Write up an Issue and ask for help.
 [I've opened a ton of issues across many official BYTOM repos](https://github.com/Bytom/bytom/issues?utf8=%E2%9C%93&q=is%3Aissue+author%3Aagouri), and none of them have went more than 1-2 days without receiving a reply from some head dev. Many a times they would follow up with me to see if I understood things correctly, or would hit me up on discord to expand on my issue.
@@ -66,15 +72,37 @@ This shows to devs like me that the people and programmers of BYTOM are **confid
 
 Half of programming is discussing the design anyway :)
 
-## <a id="section7"></a> 7 -- There's always open Bounties and Rewards for improvements
+## <a id="section7"></a> 8 -- There's always open Bounties and Rewards for improvements
 
-## <a id="section5"></a> X -- Lots of wallet/node types for your users
+Did you find a mistake and error in the official documentation?
+Do you think something wasn't covered fully, or could be expanded?
+Did you make your own your own custom utilities in your fork of BYTOM Node code, to help you with your project?
 
-A big part of building your project is having multiple paths of reaching your end-users, no matter what platform they're on.
+Chances are, you're qualified for a Bounty. BYTOM constantly encourages users to actively take part and participate in the improvement of their protocol.
+They offer BTM incentives for that.
 
-BYTOM sports a full array of multi-OS desktop, Android and iOS wallets - full or spv ones.
+For code related improvements, try proposing a **[Pull Reqeust](https://github.com/Bytom/bytom/pulls?utf8=%E2%9C%93&q=is%3Apr)** from your own repo to BYTOM's `dev` branch.
+If you have a design proposal, try using [**BMIPS**: Bytom improvement proposals](https://github.com/Bytom/bmips).
 
 ## <a id="section5"></a> 9 -- The team of BYTOM has an *admirable* vision -- and it shows through their actions
 
-> ### About the author:
+They use a fully free, copyleft license, *AGPL v3*, for all their code,
+upgrades are frequent and well thought-out, but not above criticism,
+they constantly push the project forward, making steady steps towards their milestones,
+they are social and inclusive in all their actions, actively trying to bring the developer and user community together on their vision, and educate as well as help others (like you) build.
 
+This lets you know that the team behind BYTOM is not only **confident in its own abilities**, but  that BYTOM is a project that is *here to stay* as well.
+
+As I said in the introduction,I had the good fortune of meeting the BYTOM team *in person* during the BYTOM DevCon in Hangzhou, China, last year, and I was glad to see that those same values were reflected on them in person as well. From their CEO & CTO to their programmers and business/social managers, they all were helpful, they were inclusive and genuinely interested in what you had to say and build -- and not afraid to criticize it and discuss on it.
+That left me feeling like I was amongst family & friends, not just "sterile" representatives of the protocol I was using.
+
+In the end, through my frictions and experiences with the BYTOM project, I've come to respect their vision, and through that, came a concrete understanding of why I'm using their tools -- *because they're **serious** about what they do*.
+
+---
+
+> ### <a id="about"></a>About the author:
+> My name is Dimitris Sfounis, and I'm a senior of Computer Science in the Aristotle University of Thessaloniki, in Greece. I've been programming in the field of blockchains for the past 3 years, starting from Bitcoin, then NEO, and now BYTOM. I also maintain a personal page and blog -- [https://dsfounis.com](https://dsfounis.com)
+>
+> I run my own project on BYTOM, [Bluechain](https://bluechain.tech) -- a blockchain-based system for the efficient recording, management and optimisation of environmental resource operations.
+>
+> Through my experiences with BYTOM, and now that Bluechain is starting to take its first shy steps towards the real world and its challenges, I've come to recognize BYTOM as one of the most powerful PoW frameworks for blockchain development.
