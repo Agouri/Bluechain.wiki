@@ -1,3 +1,3 @@
 1. [Technical terminology & concepts in BYTOM: Cheatsheet for Developers & Users](https://github.com/Agouri/Bluechain/wiki/Technical-terminology-&-concepts-in-BYTOM:-Cheatsheet-for-Developers-&-Users)
 2. [Compiling, Deploying and Unlocking your BYTOM Smart Contract](https://github.com/Agouri/Bluechain/wiki/Compiling,-Deploying-and-Unlocking-your-BYTOM-Smart-Contract)
-3. [Why you should work with BYTOM to develop your blockchain project](https://github.com/Agouri/Bluechain/wiki/Why-you-should-work-with-BYTOM-to-develop-your-next-blockchain-project)
+3. [Why you should work with BYTOM to develop your next blockchain project](https://github.com/Agouri/Bluechain/wiki/Why-you-should-work-with-BYTOM-to-develop-your-next-blockchain-project)
