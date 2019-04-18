@@ -4,13 +4,13 @@ Designing a blockchain project, drafting its logic and usecase is one thing.
 Deciding which Blockchain network is suitable to your needs, to *actually develop the project*, and which one can better be the host and backbone of your implementation, is an entirely different thing.
 
 I've been programming on blockchains for the past 3 years, and through my projects I've experienced this process of *deciding* which blockchain can better serve me, as a developer.
-I've explored and worked on different blockchains for developing (Bitcoin, NEO), writing down its **specific advantages**, the tools it provides for developing, as well as their progress since their start, and their future plans.
+I've explored and worked with different blockchains (Bitcoin, NEO), exploring their **specific advantages**, the tools it provides for developing, as well as their progress since their start, and their future plans.
 I also measure the *maturity* of the blockchain system, how it handles difficulties that arise during its development process, how they choose to solve them, how open they are during this whole procedure and how close they choose to be with their community.
 
 For the reasons above, my project [Bluechain](https://bluechain.tech) has been using BYTOM as its backbone for a full year now.
 I've used their toolbox extensively, I've communicated with the BYTOM team a lot and even met them in person during the BYTOM DevCon in Hangzhou, in November 2018. That helped me form a *solid opinion* on their practices.
 
-In this article, I am going to write down my analysis of BYTOM's advantages, and my reasoning behind the fact that ***you should really, really consider BYTOM to develop your blockchain project***.
+In this article, I am going to write down my analysis of BYTOM's advantages, and my reasoning behind the fact that ***you should really, really be using BYTOM to develop your blockchain project***.
 
 *Keep in mind that this article is not sponsored in any way, and nobody is forcing me to write it. The analysis below is my truthful, honest opinion behind my choice to use BYTOM.*
 
@@ -84,14 +84,14 @@ They offer BTM incentives for that.
 For code related improvements, try proposing a **[Pull Reqeust](https://github.com/Bytom/bytom/pulls?utf8=%E2%9C%93&q=is%3Apr)** from your own repo to BYTOM's `dev` branch.
 If you have a design proposal, try using [**BMIPS**: Bytom improvement proposals](https://github.com/Bytom/bmips).
 
-## <a id="section5"></a> 9 -- The team of BYTOM has an *admirable* vision -- and it shows through their actions
+## <a id="section5"></a> 9 -- The team of BYTOM has an *admirable and international vision* -- and it shows through their actions
 
 They use a fully free, copyleft license, *AGPL v3*, for all their code,
 upgrades are frequent and well thought-out, but not above criticism,
 they constantly push the project forward, making steady steps towards their milestones,
-they are social and inclusive in all their actions, actively trying to bring the developer and user community together on their vision, and educate as well as help others (like you) build.
+they are social and inclusive towards their international community in all their actions, actively trying to bring the developers and users together on their vision, to educate them as well as help devs (like you) build.
 
-This lets you know that the team behind BYTOM is not only **confident in its own abilities**, but  that BYTOM is a project that is *here to stay* as well.
+This lets you know that the team behind BYTOM is not only **confident in its own abilities**, but  that BYTOM is a project that is looking outwards towards the world, and that is *here to stay* as well.
 
 As I said in the introduction,I had the good fortune of meeting the BYTOM team *in person* during the BYTOM DevCon in Hangzhou, China, last year, and I was glad to see that those same values were reflected on them in person as well. From their CEO & CTO to their programmers and business/social managers, they all were helpful, they were inclusive and genuinely interested in what you had to say and build -- and not afraid to criticize it and discuss on it.
 That left me feeling like I was amongst family & friends, not just "sterile" representatives of the protocol I was using.
