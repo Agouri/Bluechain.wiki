@@ -46,7 +46,7 @@ Rarely will you have to wait more than `30~40s` for a Transaction confirmation o
 Seriously, the BYTOM API is your best friend.
 Its functions range from getting simple details about a `Transaction` object to listing full pubkeys and children keys for an account, producing and decoding `Program` hashes and Smart Contract `UTXO`s, signing and broadcasting batches of transactions, anything you might need.
 
-Additionally, apart from using your JSON request tool to talk to the API, BYTOM also maintains a [Java SDK](https://github.com/Bytom/bytom-java-sdk) and a [JS SDK](https://github.com/Bytom/Bytom-JS-SDK), and  the BYTOM Community maintains **SDKs in a myriad different languages (including Python, Ruby and PHP)**, as well as a **WIP Equity Contract IDE** -- [Check it out](https://github.com/Bytom-Community).
+Additionally, apart from using your favourite JSON request tool to talk to the API, BYTOM also maintains a [Java SDK](https://github.com/Bytom/bytom-java-sdk) and a [JS SDK](https://github.com/Bytom/Bytom-JS-SDK), and  the BYTOM Community maintains **SDKs in a myriad different languages (including Python, Ruby and PHP)**, as well as a **WIP Equity Contract IDE** -- [Check it out](https://github.com/Bytom-Community).
 
 ## <a id="section5"></a> 5 -- BYTOM is very lively -- undergoes constant development and improvement
 
