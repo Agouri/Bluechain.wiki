@@ -1,4 +1,4 @@
-![](https://i.imgur.com/Kzsv5Mr.png)
+![banner](https://i.imgur.com/Kzsv5Mr.png)
 ### Introduction:
 Designing a blockchain project, drafting its logic and usecase is one thing.
 Deciding which Blockchain network is suitable to your needs, to *actually develop the project*, and which one can better be the host and backbone of your implementation, is an entirely different thing.
