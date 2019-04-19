@@ -102,7 +102,7 @@ In the end, through my frictions and experiences with the BYTOM project, I've co
 ---
 
 > ### <a id="about"></a>About the author:
-> My name is Dimitris Sfounis, and I'm a senior of Computer Science in the Aristotle University of Thessaloniki, in Greece. I've been programming in the field of blockchains for the past 3 years, starting from Bitcoin, then NEO, and now BYTOM. I also maintain a personal page and blog -- [https://dsfounis.com](https://dsfounis.com)
+> My name is Dimitris Sfounis, and I'm a senior of Computer Science in the Aristotle University of Thessaloniki, in Greece. I've been programming on blockchains for the past 3 years, starting with Bitcoin, then NEO, and now BYTOM. I also maintain a personal page and blog -- [https://dsfounis.com](https://dsfounis.com)
 >
 > I run my own project on BYTOM, [Bluechain](https://bluechain.tech) -- a blockchain-based system for the efficient recording, management and optimisation of environmental resource operations.
 >
