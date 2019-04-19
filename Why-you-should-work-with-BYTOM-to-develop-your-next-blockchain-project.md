@@ -86,12 +86,13 @@ If you have a design proposal, try using [**BMIPS**: Bytom improvement proposals
 
 ## <a id="section5"></a> 9 -- The team of BYTOM has an *admirable and international vision* -- and it shows through their actions
 
-They use a fully free, copyleft license, *AGPL v3*, for all their code,
-upgrades are frequent and well thought-out, but not above criticism,
-they constantly push the project forward, making steady steps towards their milestones,
-they are social and inclusive towards their international community in all their actions, actively trying to bring the developers and users together on their vision, to educate them as well as help devs (like you) build.
+* They use a fully free, copyleft license, *AGPL v3*, for all their code,
+* upgrades are frequent and well thought-out, but not above criticism,
+* they constantly push the project forward, making steady steps towards their milestones,
+* they are social and inclusive towards their international community in all their actions, actively trying to bring the developers and users together on their vision, to educate them as well as help devs (like you) build.
 
-This lets you know that the team behind BYTOM is not only **confident in its own abilities**, but  that BYTOM is a project that is looking outwards towards the world, and that is *here to stay* as well.
+
+This lets you know that the team behind BYTOM is not only **confident in its own abilities**, but also that BYTOM is a project which is looking outwards, towards the world, and that it's *here to stay* as well.
 
 As I said in the introduction,I had the good fortune of meeting the BYTOM team *in person* during the BYTOM DevCon in Hangzhou, China, last year, and I was glad to see that those same values were reflected on them in person as well. From their CEO & CTO to their programmers and business/social managers, they all were helpful, they were inclusive and genuinely interested in what you had to say and build -- and not afraid to criticize it and discuss on it.
 That left me feeling like I was amongst family & friends, not just "sterile" representatives of the protocol I was using.
