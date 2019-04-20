@@ -3,8 +3,9 @@
 Designing a blockchain project, drafting its logic and usecase is one thing.
 Deciding which Blockchain network is suitable to your needs, to *actually develop the project*, and which one can better be the host and backbone of your implementation, is an entirely different thing.
 
-I've been programming on blockchains for the past 3 years, and through my projects I've experienced this process of *deciding* which blockchain can better serve me, as a developer.
-I've explored and worked with different blockchains (Bitcoin, NEO), exploring their **specific advantages**, the tools it provides for developing, as well as their progress since their start, and their future plans.
+I've been programming on blockchains for the past 3 years, and through my projects I've had to, numerous times, go through this process of *deciding which blockchain* can better serve me, as a developer.
+I've worked with different blockchains (Bitcoin, NEO), each time exploring their **specific advantages**, the tools it provides for development, as well as the  progress they've made since their start, and what their future plans are.
+
 I also measure the *maturity* of the blockchain system, how it handles difficulties that arise during its development process, how they choose to solve them, how open they are during this whole procedure and how close they choose to be with their community.
 
 For the reasons above, my project [Bluechain](https://bluechain.tech) has been using BYTOM as its backbone for a full year now.
