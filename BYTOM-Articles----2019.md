@@ -2,3 +2,4 @@
 2. [Compiling, Deploying and Unlocking your BYTOM Smart Contract](https://github.com/Agouri/Bluechain/wiki/Compiling,-Deploying-and-Unlocking-your-BYTOM-Smart-Contract)
 3. [Why you should work with BYTOM to develop your next blockchain project](https://github.com/Agouri/Bluechain/wiki/Why-you-should-work-with-BYTOM-to-develop-your-next-blockchain-project)
 4. [Bluechain on BYTOM - Seeking to revolutionize Environmental Resource management in the European Union](https://github.com/Agouri/Bluechain/wiki/Bluechain-on-BYTOM---Seeking-to-revolutionalize-Environmental-Resource-management-in-the-European-Union)
+5. [Bytom unveils Bystack, a system combining PoS+PoW to get the best of both worlds — and it’s bigger than you think.](https://github.com/Agouri/Bluechain/wiki/Bytom-unveils-Bystack,-a-system-combining-PoS-PoW-to-get-the-best-of-both-worlds%E2%80%8A%E2%80%94%E2%80%8Aand-it%E2%80%99s-bigger-than-you-think.)
